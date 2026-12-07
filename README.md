@@ -1,6 +1,6 @@
 # 西湖大学公开课
 
-延续我导**Mr. Xiu** (https://github.com/YuliangXiu) 的精神，把我手头的课程转化为**HTML**
+延续我导师 **Mr. Xiu** 的精神：[GitHub](https://github.com/YuliangXiu)，开源我根据课程资料整理的内容，其中包含一些我自学的部分。有些知识因为由于AI提取阉割过，所以推荐大家还是多找资料学习。
 
 Content:
 
