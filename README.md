@@ -14,6 +14,8 @@ Machine Learning:
 
 Computer:
 
+    /csapp-guide
+
 Chemistry:
 
     /Chinese to English
