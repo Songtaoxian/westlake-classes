@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>法语语法完全手册 · 中文版 | A1–B2 全主题精讲</title>
+<style>
+  :root{
+    --paper:#fbf8f3; --surface:#fff; --ink:#1b1b1f; --ink-60:rgba(27,27,31,.64);
+    --ink-40:rgba(27,27,31,.44); --line:rgba(27,27,31,.11); --line-2:rgba(27,27,31,.18);
+    --emerald:#0f766e; --emerald-soft:#eaf5f2; --rose:#be123c; --amber:#b45309;
+    --sky:#0369a1; --violet:#6d28d9;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:20px}
+  body{margin:0;background:var(--paper);color:var(--ink);line-height:1.72;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:15px}
+  a{color:inherit;text-decoration:none}
+  .layout{display:grid;grid-template-columns:252px minmax(0,1fr);gap:0;max-width:1240px;margin:0 auto}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}}
+
+  /* sidebar */
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:26px 16px 60px;border-right:1px solid var(--line)}
+  @media(max-width:900px){aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 16px}}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .brand .dot{width:28px;height:28px;border-radius:9px;background:linear-gradient(140deg,#0f766e,#0a4f4a);
+    color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px}
+  .brand b{font-size:14.5px;letter-spacing:.01em}
+  .brand small{display:block;font-size:9.5px;letter-spacing:.18em;color:var(--ink-40);text-transform:uppercase;font-weight:700}
+  .sub{font-size:11.5px;color:var(--ink-40);margin:4px 0 14px}
+  .snav{display:flex;flex-direction:column;gap:1px;margin-bottom:16px}
+  .snav a{font-size:13px;font-weight:600;padding:6px 9px;border-radius:8px;color:var(--ink-60)}
+  .snav a:hover{background:var(--emerald-soft);color:var(--emerald)}
+  .snav a.top{font-weight:750;color:var(--ink);margin-top:8px}
+  .snav a.d{margin-left:12px;font-weight:500;font-size:12.3px;color:var(--ink-60)}
+  aside .searchbox{display:flex;gap:7px;align-items:center;border:1px solid var(--line);background:#fff;
+    border-radius:10px;padding:7px 10px;margin-bottom:14px}
+  aside .searchbox input{border:0;outline:0;font-size:12.5px;width:100%;font-family:inherit;background:transparent}
+
+  /* main */
+  main{padding:34px 30px 90px;min-width:0}
+  @media(max-width:900px){main{padding:24px 16px 70px}}
+  .hero h1{font-size:clamp(25px,3.4vw,34px);line-height:1.25;margin:8px 0 10px;letter-spacing:-.02em}
+  .hero p{color:var(--ink-60);font-size:14.5px;max-width:720px;margin:0}
+  .eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.2em;color:var(--emerald);text-transform:uppercase}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .chip{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--emerald-soft);color:var(--emerald)}
+
+  h2.sec{font-size:22px;margin:46px 0 4px;letter-spacing:-.01em;padding-top:6px;border-top:1px solid var(--line)}
+  h2.sec .n{color:var(--ink-40);font-weight:700;margin-right:8px;font-size:16px}
+  .seclead{color:var(--ink-60);font-size:13.8px;margin:6px 0 4px;max-width:760px}
+
+  .lesson{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:14px 0}
+  .lesson h3{font-size:16.5px;margin:0 0 2px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;letter-spacing:-.01em}
+  .lesson h3 .fr{font-size:12px;color:var(--ink-40);font-weight:650;letter-spacing:.02em}
+  .lesson h3 .lv{font-size:9.5px;font-weight:800;letter-spacing:.09em;color:var(--emerald);
+    background:var(--emerald-soft);padding:2px 7px;border-radius:6px;text-transform:uppercase}
+  .lesson .quick{margin:9px 0 0;font-size:13.8px;background:#f6fbfa;border-left:3px solid var(--emerald);
+    padding:9px 13px;border-radius:0 10px 10px 0;color:#134e4a}
+  .lesson h4{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--ink-40);text-transform:uppercase;margin:18px 0 7px}
+  .lesson ul,.lesson ol{margin:0;padding-left:20px}
+  .lesson li{font-size:13.8px;margin:3px 0}
+  .lesson li b{font-weight:700}
+  .fr-inline{font-weight:600}
+  table{width:100%;border-collapse:collapse;margin:3px 0;font-size:13.2px}
+  th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-40);font-weight:800;background:#faf9f6}
+  tr:last-child td{border-bottom:0}
+  td.fr,th.fr{font-weight:600}
+  .ex{display:grid;gap:6px;margin:2px 0}
+  .ex div{font-size:13.5px;padding-left:12px;border-left:2px solid #d7ece7}
+  .ex .zh{display:block;color:var(--ink-40);font-size:12.4px;padding-left:0;border:0;margin-top:1px}
+  .warn{margin-top:14px;font-size:13px;background:#fffaf2;border:1px solid #f6e2c0;border-radius:10px;padding:10px 13px;color:#7c4a06}
+  .warn b{color:#92400e}
+  .tip{margin-top:10px;font-size:13px;background:#f7f5ff;border:1px solid #e4dcfb;border-radius:10px;padding:10px 13px;color:#4c1d95}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:700px){.grid2{grid-template-columns:1fr}}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media(max-width:700px){.two{grid-template-columns:1fr}}
+
+  .vtable td:first-child{font-weight:650}
+  .note{font-size:12.3px;color:var(--ink-40);margin-top:6px}
+  details.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;margin:8px 0}
+  details.q summary{cursor:pointer;list-style:none;padding:11px 15px;font-size:13.6px;font-weight:600;display:flex;gap:10px}
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary .idx{color:var(--ink-40);font-weight:800;font-size:11.5px;min-width:20px}
+  details.q .ans{padding:0 15px 13px 45px;font-size:13px;color:var(--emerald);font-weight:600}
+  .hidden{display:none!important}
+  footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-40);font-size:12px}
+  .totop{position:fixed;right:18px;bottom:18px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);
+    background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;font-size:14px;color:var(--ink-60);
+    opacity:0;pointer-events:none;transition:.25s;box-shadow:0 8px 20px rgba(15,23,42,.1)}
+  .totop.show{opacity:1;pointer-events:auto}
+  .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#f3f1ec;padding:1px 5px;border-radius:5px}
+  @media print{aside,.totop{display:none}.layout{grid-template-columns:1fr}main{padding:0}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside>
+  <div class="brand">
+    <div class="dot">Fr</div>
+    <div><small>Grammaire</small><b>法语语法完全手册</b></div>
+  </div>
+  <div class="sub">A1–B2 · 全主题精讲 · 中文版</div>
+
+  <div class="searchbox">
+    <span style="color:var(--ink-40);font-size:12px">🔍</span>
+    <input id="q" type="search" placeholder="搜索规则 / 例句 / 动词" autocomplete="off">
+  </div>
+
+  <nav class="snav">
+    <a href="#intro" class="top">开篇：怎么用这本手册</a>
+    <a href="#tenses" class="top">一、时态 Tenses</a>
+    <a href="#t-overview" class="d">1.1 直陈式时态总览</a>
+    <a href="#t-present" class="d">1.2 现在时 Présent</a>
+    <a href="#t-pc" class="d">1.3 复合过去时</a>
+    <a href="#t-imp" class="d">1.4 未完成过去时</a>
+    <a href="#t-imp-vs-pc" class="d">1.5 两者的分野</a>
+    <a href="#t-pqp" class="d">1.6 愈过去时</a>
+    <a href="#t-prec" class="d">1.7 最近过去时</a>
+    <a href="#t-fp" class="d">1.8 最近将来时</a>
+    <a href="#t-fs" class="d">1.9 简单将来时</a>
+    <a href="#t-fa" class="d">1.10 先将来时</a>
+    <a href="#t-ps" class="d">1.11 简单过去时</a>
+    <a href="#t-pa" class="d">1.12 先过去时</a>
+    <a href="#verbs" class="top">二、动词与语式</a>
+    <a href="#v-types" class="d">2.1 动词的分类</a>
+    <a href="#v-inf" class="d">2.2 不定式的用法</a>
+    <a href="#v-imp" class="d">2.3 命令式</a>
+    <a href="#v-cond" class="d">2.4 条件式</a>
+    <a href="#v-subj" class="d">2.5 虚拟式</a>
+    <a href="#v-trig" class="d">2.6 虚拟式触发词</a>
+    <a href="#v-pron" class="d">2.7 代动词</a>
+    <a href="#v-passif" class="d">2.8 被动语态</a>
+    <a href="#v-part" class="d">2.9 分词与副动词</a>
+    <a href="#pos" class="top">三、词性</a>
+    <a href="#p-noun" class="d">3.1 名词：阴阳性与复数</a>
+    <a href="#p-art" class="d">3.2 冠词</a>
+    <a href="#p-adj" class="d">3.3 形容词</a>
+    <a href="#p-adv" class="d">3.4 副词</a>
+    <a href="#p-prep" class="d">3.5 介词</a>
+    <a href="#p-conj" class="d">3.6 连词</a>
+    <a href="#p-pro" class="d">3.7 代词系统</a>
+    <a href="#syntax" class="top">四、句子结构</a>
+    <a href="#s-decl" class="d">4.1 陈述句语序</a>
+    <a href="#s-neg" class="d">4.2 否定句</a>
+    <a href="#s-neg2" class="d">4.3 复合否定</a>
+    <a href="#s-quest" class="d">4.4 疑问句</a>
+    <a href="#s-excl" class="d">4.5 感叹句</a>
+    <a href="#s-cplx" class="d">4.6 复合句</a>
+    <a href="#s-rel" class="d">4.7 关系从句</a>
+    <a href="#s-noun" class="d">4.8 名词性从句</a>
+    <a href="#s-adv" class="d">4.9 状语从句</a>
+    <a href="#s-cond" class="d">4.10 条件从句</a>
+    <a href="#s-part" class="d">4.11 分词从句</a>
+    <a href="#s-disc" class="d">4.12 间接引语</a>
+    <a href="#s-indq" class="d">4.13 间接疑问</a>
+    <a href="#conj" class="top">五、变位库（138 动词）</a>
+    <a href="#c-rules" class="d">5.1 三组变位与助动词</a>
+    <a href="#c-model" class="d">5.2 典型变位全表</a>
+    <a href="#c-list" class="d">5.3 138 个常用动词</a>
+    <a href="#quiz" class="top">六、自测 30 题</a>
+    <a href="#errs" class="top">七、高频错误速查</a>
+    <a href="#plan" class="top">八、16 周学习路线</a>
+  </nav>
+</aside>
+
+<main>
+
+<div class="hero" id="intro">
+  <div class="eyebrow">Grammaire française · 中文全解</div>
+  <h1>法语语法完全手册：从 A1 到 B2 的全部规则</h1>
+  <p>这不是目录。下面每一节都写了<b>规则、构成表、法文例句（带中文）、易错点和考试用法</b>，覆盖 PrepMyFrench 语法页列出的全部 11 类主题与 138 个常用动词。所有单元都直接可读，没有"未解锁"。</p>
+  <div class="chips">
+    <span class="chip">时态 12 节</span>
+    <span class="chip">动词与语式 9 节</span>
+    <span class="chip">词性 7 节</span>
+    <span class="chip">句子结构 13 节</span>
+    <span class="chip">变位库 138 动词</span>
+    <span class="chip">自测 30 题带答案</span>
+  </div>
+</div>
+
+<section>
+  <h2 class="sec" id="tenses"><span class="n">一</span>时态 Tenses</h2>
+  <p class="seclead">法语时态的核心不是"时间",而是"<b>体</b>":动作是完成了、还在进行、还是反复发生。先把这一层想清楚,后面十一个时态只是同一套逻辑的不同组合。</p>
+
+  <article class="lesson" id="t-overview">
+    <h3>1.1 直陈式时态总览 <span class="fr">Vue d'ensemble</span><span class="lv">A1–B2</span></h3>
+    <p class="quick">先记住这张表:每个时态 = 「助动词/词尾」+「体」。考试里 90% 的时态题,考的是你有没选对"体"。</p>
+    <h4>十二个时态一览</h4>
+    <table>
+      <tr><th>时态</th><th>核心含义</th><th>构成公式</th><th>使用层级</th></tr>
+      <tr><td class="fr">Présent</td><td>现在、习惯、真理、即时将来</td><td>动词变位</td><td>A1 口语+书面</td></tr>
+      <tr><td class="fr">Passé composé</td><td>已完成的过去动作</td><td>avoir/être 现在时 + 过去分词</td><td>A1 口语+书面</td></tr>
+      <tr><td class="fr">Imparfait</td><td>过去的描写、习惯、背景</td><td>nous 词干 + -ais/-ais/-ait/-ions/-iez/-aient</td><td>A2</td></tr>
+      <tr><td class="fr">Plus-que-parfait</td><td>过去的过去</td><td>avoir/être 未完成过去时 + 过去分词</td><td>A2–B1</td></tr>
+      <tr><td class="fr">Passé récent</td><td>刚刚做完</td><td>venir de + 不定式</td><td>A2 口语</td></tr>
+      <tr><td class="fr">Futur proche</td><td>马上要做 / 打算</td><td>aller + 不定式</td><td>A1 口语</td></tr>
+      <tr><td class="fr">Futur simple</td><td>将来发生</td><td>不定式 + -ai/-as/-a/-ons/-ez/-ont</td><td>A2</td></tr>
+      <tr><td class="fr">Futur antérieur</td><td>将来某时之前已完成</td><td>avoir/être 简单将来时 + 过去分词</td><td>B1–B2</td></tr>
+      <tr><td class="fr">Conditionnel présent</td><td>假设、礼貌、传闻</td><td>简单将来词干 + -ais 系列</td><td>A2–B1</td></tr>
+      <tr><td class="fr">Passé simple</td><td>书面叙述的过去动作</td><td>特殊词尾（-ai/-as/-a/-âmes…）</td><td>B1 阅读</td></tr>
+      <tr><td class="fr">Passé antérieur</td><td>书面叙述里的"过去的过去"</td><td>avoir/être 简单过去时 + 过去分词</td><td>B2 阅读</td></tr>
+      <tr><td class="fr">Subjonctif présent</td><td>主观、必要、愿望</td><td>ils 现在时词干 + -e/-es/-e/-ions/-iez/-ent</td><td>A2–B1</td></tr>
+    </table>
+    <div class="tip"><b>选时态的四个问题：</b>① 动作在现在还是过去？② 完成还是未完成？③ 是叙述的主线还是背景？④ 说话人是在陈述事实，还是在表达态度（→ 虚拟式/条件式）？</div>
+  </article>
+
+  <article class="lesson" id="t-present">
+    <h3>1.2 现在时 <span class="fr">Le présent de l'indicatif</span><span class="lv">A1 · 原课程第 1 课</span></h3>
+    <p class="quick">现在时不只是"现在正在做":它还承担习惯、真理、以及带时间词的近期将来。</p>
+    <h4>五种用法</h4>
+    <ul>
+      <li><b>此刻正在发生:</b><span class="fr-inline">J'écris un mail.</span> 我在写邮件。</li>
+      <li><b>习惯动作:</b><span class="fr-inline">Je me lève à sept heures.</span> 我七点起床。</li>
+      <li><b>普遍真理:</b><span class="fr-inline">L'eau bout à 100 °C.</span> 水在 100 度沸腾。</li>
+      <li><b>带时间词的将来:</b><span class="fr-inline">Je pars demain.</span> 我明天走。</li>
+      <li><b>从过去延续到现在:</b><span class="fr-inline">J'habite ici depuis trois ans.</span> 我在这儿住了三年。<span class="note">（注意:法语这里用现在时,不用完成体）</span></li>
+    </ul>
+    <h4>三组规则动词 + 六个高频不规则动词</h4>
+    <div class="grid2">
+      <table>
+        <tr><th>第一组 -er</th><th class="fr">parler</th></tr>
+        <tr><td>je</td><td class="fr">parle</td></tr>
+        <tr><td>tu</td><td class="fr">parles</td></tr>
+        <tr><td>il / elle</td><td class="fr">parle</td></tr>
+        <tr><td>nous</td><td class="fr">parlons</td></tr>
+        <tr><td>vous</td><td class="fr">parlez</td></tr>
+        <tr><td>ils / elles</td><td class="fr">parlent</td></tr>
+      </table>
+      <table>
+        <tr><th>第二组 -ir</th><th class="fr">finir</th></tr>
+        <tr><td>je</td><td class="fr">finis</td></tr>
+        <tr><td>tu</td><td class="fr">finis</td></tr>
+        <tr><td>il / elle</td><td class="fr">finit</td></tr>
+        <tr><td>nous</td><td class="fr">finissons</td></tr>
+        <tr><td>vous</td><td class="fr">finissez</td></tr>
+        <tr><td>ils / elles</td><td class="fr">finissent</td></tr>
+      </table>
+      <table>
+        <tr><th>第三组 -re</th><th class="fr">vendre</th></tr>
+        <tr><td>je</td><td class="fr">vends</td></tr>
+        <tr><td>tu</td><td class="fr">vends</td></tr>
+        <tr><td>il / elle</td><td class="fr">vend</td></tr>
+        <tr><td>nous</td><td class="fr">vendons</td></tr>
+        <tr><td>vous</td><td class="fr">vendez</td></tr>
+        <tr><td>ils / elles</td><td class="fr">vendent</td></tr>
+      </table>
+      <table>
+        <tr><th>不规则</th><th class="fr">être</th><th class="fr">avoir</th></tr>
+        <tr><td>je</td><td class="fr">suis</td><td class="fr">ai</td></tr>
+        <tr><td>tu</td><td class="fr">es</td><td class="fr">as</td></tr>
+        <tr><td>il</td><td class="fr">est</td><td class="fr">a</td></tr>
+        <tr><td>nous</td><td class="fr">sommes</td><td class="fr">avons</td></tr>
+        <tr><td>vous</td><td class="fr">êtes</td><td class="fr">avez</td></tr>
+        <tr><td>ils</td><td class="fr">sont</td><td class="fr">ont</td></tr>
+      </table>
+    </div>
+    <table>
+      <tr><th>aller 去</th><th>faire 做</th><th>prendre 拿</th><th>pouvoir 能</th><th>vouloir 想</th><th>venir 来</th></tr>
+      <tr><td class="fr">vais</td><td class="fr">fais</td><td class="fr">prends</td><td class="fr">peux</td><td class="fr">veux</td><td class="fr">viens</td></tr>
+      <tr><td class="fr">vas</td><td class="fr">fais</td><td class="fr">prends</td><td class="fr">peux</td><td class="fr">veux</td><td class="fr">viens</td></tr>
+      <tr><td class="fr">va</td><td class="fr">fait</td><td class="fr">prend</td><td class="fr">peut</td><td class="fr">veut</td><td class="fr">vient</td></tr>
+      <tr><td class="fr">allons</td><td class="fr">faisons</td><td class="fr">prenons</td><td class="fr">pouvons</td><td class="fr">voulons</td><td class="fr">venons</td></tr>
+      <tr><td class="fr">allez</td><td class="fr">faites</td><td class="fr">prenez</td><td class="fr">pouvez</td><td class="fr">voulez</td><td class="fr">venez</td></tr>
+      <tr><td class="fr">vont</td><td class="fr">font</td><td class="fr">prennent</td><td class="fr">peuvent</td><td class="fr">veulent</td><td class="fr">viennent</td></tr>
+    </table>
+    <h4>例句</h4>
+    <div class="ex">
+      <div>Nous travaillons ensemble depuis deux ans.<span class="zh">我们一起工作两年了。</span></div>
+      <div>Tu prends le métro tous les matins ?<span class="zh">你每天早上都坐地铁吗？</span></div>
+      <div>Il ne comprend pas la question.<span class="zh">他没听懂这个问题。</span></div>
+    </div>
+    <div class="warn"><b>易错：</b>① <span class="fr-inline">depuis</span> + 现在时表示"从过去持续到现在"（<span class="fr-inline">J'attends depuis une heure</span>）；② 三个单数形式的 -e/-es/-e 与第三人称复数 -ent 都不发音，口语里靠主语区分；③ <span class="fr-inline">faire</span> 的 vous 形式是 <span class="fr-inline">faites</span>，不是 "faisez"。</div>
+  </article>
+
+  <article class="lesson" id="t-pc">
+    <h3>1.3 复合过去时 <span class="fr">Le passé composé</span><span class="lv">A2 · 原课程第 2 课</span></h3>
+    <p class="quick">用法语说"我吃了、我去了"最常用的时态：助动词（avoir 或 être）+ 过去分词。难点只有一个——<b>过去分词要不要配合</b>。</p>
+    <h4>构成</h4>
+    <table>
+      <tr><th>助动词</th><th>适用动词</th><th>示例</th></tr>
+      <tr><td class="fr">avoir</td><td>绝大多数及物动词</td><td class="fr">J'ai mangé. / Tu as fini. / Nous avons vendu.</td></tr>
+      <tr><td class="fr">être</td><td>位移动词与代动词（约 17 个）</td><td class="fr">Je suis parti. / Elle est née en 2000. / Il s'est levé.</td></tr>
+    </table>
+    <p class="note">用 être 的常见动词口诀：<b>DR MRS VANDERTRAMP</b> —— devenir, revenir, monter, rester, sortir, venir, aller, naître, descendre, entrer, retourner, tomber, rentrer, arriver, mourir, partir（+ 全部代动词）。</p>
+    <h4>过去分词怎么来</h4>
+    <table>
+      <tr><th>组别</th><th>规则</th><th>例</th></tr>
+      <tr><td>-er</td><td>-é</td><td class="fr">parler → parlé</td></tr>
+      <tr><td>-ir（规则）</td><td>-i</td><td class="fr">finir → fini</td></tr>
+      <tr><td>-re（规则）</td><td>-u</td><td class="fr">vendre → vendu</td></tr>
+      <tr><td>不规则</td><td>需记忆</td><td class="fr">faire → fait, prendre → pris, avoir → eu, être → été, voir → vu, mettre → mis, ouvrir → ouvert, écrire → écrit, boire → bu, venir → venu</td></tr>
+    </table>
+    <h4>配合：三种情况，一张表搞定</h4>
+    <table>
+      <tr><th>情况</th><th>是否配合</th><th>示例</th></tr>
+      <tr><td>助动词 avoir，宾语在动词后</td><td>不配合</td><td class="fr">Elle a mangé les pommes.</td></tr>
+      <tr><td>助动词 avoir，直接宾语提前（代词或关系从句）</td><td>跟这个前置宾语配合</td><td class="fr">Les pommes qu'elle a mangées. / Je les ai vues.</td></tr>
+      <tr><td>助动词 être（位移动词）</td><td>跟主语配合</td><td class="fr">Elles sont parties. / Il est tombé.</td></tr>
+      <tr><td>代动词</td><td>自反代词是直接宾语时跟主语配合</td><td class="fr">Elle s'est lavée.（对比）Elle s'est lavé les mains.</td></tr>
+    </table>
+    <h4>例句</h4>
+    <div class="ex">
+      <div>Hier, j'ai visité le musée avec Marie.<span class="zh">昨天我和玛丽参观了博物馆。</span></div>
+      <div>Nous sommes arrivés à dix heures.<span class="zh">我们十点到的。</span></div>
+      <div>Les lettres que j'ai écrites sont parties.<span class="zh">我写的那几封信已经寄出了。</span></div>
+    </div>
+    <div class="warn"><b>易错：</b>① 否定把 ne…pas 夹在助动词周围：<span class="fr-inline">Je n'ai pas mangé</span>（不是 "J'ai ne mangé pas"）；② 副词短语放在助动词和过去分词之间：<span class="fr-inline">J'ai déjà vu ce film</span>；③ 代动词否定时自反代词仍在动词前：<span class="fr-inline">Je ne me suis pas levé</span>。</div>
+    <div class="tip"><b>考试提示：</b>TEF/TCF 的写作里，复合过去时是叙述"经历"的默认时态；如果整段都用现在时讲故事，分数会明显吃亏。</div>
+  </article>
+
+  <article class="lesson" id="t-imp">
+    <h3>1.4 未完成过去时 <span class="fr">L'imparfait</span><span class="lv">A2 · 原课程第 3 课</span></h3>
+    <p class="quick">它是"过去的照片"，不是"过去的电影"：用来描写状态、习惯和背景，而不推进情节。</p>
+    <h4>构成：拿 nous 现在时，去掉 -ons，加词尾</h4>
+    <table>
+      <tr><th>人称</th><th>词尾</th><th class="fr">parler</th><th class="fr">finir</th><th class="fr">être</th></tr>
+      <tr><td>je</td><td>-ais</td><td class="fr">parlais</td><td class="fr">finissais</td><td class="fr">étais</td></tr>
+      <tr><td>tu</td><td>-ais</td><td class="fr">parlais</td><td class="fr">finissais</td><td class="fr">étais</td></tr>
+      <tr><td>il / elle</td><td>-ait</td><td class="fr">parlait</td><td class="fr">finissait</td><td class="fr">était</td></tr>
+      <tr><td>nous</td><td>-ions</td><td class="fr">parlions</td><td class="fr">finissions</td><td class="fr">étions</td></tr>
+      <tr><td>vous</td><td>-iez</td><td class="fr">parliez</td><td class="fr">finissiez</td><td class="fr">étiez</td></tr>
+      <tr><td>ils / elles</td><td>-aient</td><td class="fr">parlaient</td><td class="fr">finissaient</td><td class="fr">étaient</td></tr>
+    </table>
+    <h4>四种用法</h4>
+    <ul>
+      <li><b>过去的描写:</b><span class="fr-inline">La maison était vieille et le jardin très grand.</span> 那房子很旧，花园很大。</li>
+      <li><b>过去的习惯:</b><span class="fr-inline">Chaque été, nous allions à la mer.</span> 每年夏天我们都去海边。</li>
+      <li><b>正在进行的背景:</b><span class="fr-inline">Je lisais quand il est entré.</span> 他进来时我正在看书。</li>
+      <li><b>委婉、礼貌（现在时替身）:</b><span class="fr-inline">Je voulais vous demander un service.</span> 我想请您帮个忙。</li>
+    </ul>
+    <div class="warn"><b>易错：</b><span class="fr-inline">être</span> 的唯一不规则词干是 <b>ét-</b>；<span class="fr-inline">manger</span> 在 nous/vous 前保留 e（<span class="fr-inline">nous mangions</span>）；<span class="fr-inline">étudier</span> 是 <span class="fr-inline">nous étudiions</span>（双 i）。</div>
+  </article>
+
+  <article class="lesson" id="t-imp-vs-pc">
+    <h3>1.5 未完成过去时 vs. 复合过去时 <span class="fr">Imparfait ou passé composé ?</span><span class="lv">A2 · 原课程第 4 课</span></h3>
+    <p class="quick">一句话：<b>复合过去时回答"发生了什么"，未完成过去时回答"当时是什么样子"。</b></p>
+    <table>
+      <tr><th></th><th>Imparfait</th><th>Passé composé</th></tr>
+      <tr><td>功能</td><td>背景、状态、重复</td><td>单一事件、结果、动作链</td></tr>
+      <tr><td>画面</td><td>照片（静态）</td><td>电影（推进）</td></tr>
+      <tr><td>时间边界</td><td>模糊、无终点</td><td>清楚、有起止</td></tr>
+      <tr><td>常见信号词</td><td>souvent, chaque, toujours, pendant que</td><td>soudain, hier, à ce moment-là, tout à coup</td></tr>
+    </table>
+    <h4>同一场景的两种写法</h4>
+    <div class="ex">
+      <div>Il pleuvait, les rues étaient vides. Je suis sorti quand même.<span class="zh">当时下着雨，街上空无一人。我还是出门了。（背景用未完成，事件用复合过去）</span></div>
+      <div>Quand j'étais petit, je jouais au foot tous les samedis.<span class="zh">我小时候每个周六都踢球。（重复性习惯 → 未完成）</span></div>
+      <div>J'ai joué au foot samedi dernier.<span class="zh">上周六我踢了球。（一次性完成 → 复合过去）</span></div>
+    </div>
+    <div class="tip"><b>含义会变：</b><span class="fr-inline">Je voulais te parler</span>（我本想跟你说）/ <span class="fr-inline">J'ai voulu te parler</span>（我（当时）决定要跟你说）。<span class="fr-inline">Il y avait</span> 是"当时有"，<span class="fr-inline">Il y a eu</span> 是"发生了"。</div>
+  </article>
+
+  <article class="lesson" id="t-pqp">
+    <h3>1.6 愈过去时 <span class="fr">Le plus-que-parfait</span><span class="lv">A2–B1</span></h3>
+    <p class="quick">"过去的过去"：在叙述过去的某个时点时，比它更早发生的事。</p>
+    <h4>构成</h4>
+    <p><b>avoir / être 的未完成过去时 + 过去分词</b>：<span class="fr-inline">j'avais mangé</span>、<span class="fr-inline">elle était partie</span>、<span class="fr-inline">nous nous étions levés</span>。配合规则与复合过去时完全相同。</p>
+    <div class="ex">
+      <div>Quand je suis arrivé, il avait déjà fini.<span class="zh">我到的时候，他已经做完了。</span></div>
+      <div>Elle m'a dit qu'elle n'avait jamais vu la mer.<span class="zh">她告诉我她从没见过海。</span></div>
+      <div>Si j'avais su, je serais venu plus tôt.<span class="zh">要是我早知道，我就早点来了。（用于 si 三式）</span></div>
+    </div>
+    <div class="warn"><b>易错：</b>不要用它替代复合过去时。它必须有一个"过去的参照点"，否则句子会显得没有落点。</div>
+  </article>
+
+  <article class="lesson" id="t-prec">
+    <h3>1.7 最近过去时 <span class="fr">Le passé récent</span><span class="lv">A2</span></h3>
+    <p class="quick"><b>venir de + 不定式</b> = 刚刚做完某事。</p>
+    <div class="ex">
+      <div>Je viens de terminer mon rapport.<span class="zh">我刚刚写完报告。</span></div>
+      <div>Ils viennent d'arriver.<span class="zh">他们刚到。</span></div>
+      <div>Elle venait de partir quand j'ai appelé.<span class="zh">我打电话时她刚走。（venir 用未完成过去时 → 过去的"刚刚"）</span></div>
+    </div>
+    <div class="warn"><b>易错：</b>是 <span class="fr-inline">venir <b>de</b></span>，不是 "venir à"；否定为 <span class="fr-inline">Je ne viens pas de finir</span>。</div>
+  </article>
+
+  <article class="lesson" id="t-fp">
+    <h3>1.8 最近将来时 <span class="fr">Le futur proche</span><span class="lv">A1 口语 · 原课程第 5 课</span></h3>
+    <p class="quick"><b>aller（现在时）+ 不定式</b>：比简单将来时更口语、更确定，还常表示"打算"。</p>
+    <div class="ex">
+      <div>Je vais téléphoner à ma mère.<span class="zh">我这就给我妈打电话。</span></div>
+      <div>Nous allons déménager en septembre.<span class="zh">我们打算九月搬家。</span></div>
+      <div>Il va pleuvoir, prends un parapluie.<span class="zh">要下雨了，带把伞。</span></div>
+    </div>
+    <div class="warn"><b>易错：</b>不要把 aller 与不定式之间的介词写出来（不是 "je vais à partir"）；否定时 ne…pas 包住 aller：<span class="fr-inline">Je ne vais pas partir</span>。</div>
+  </article>
+
+  <article class="lesson" id="t-fs">
+    <h3>1.9 简单将来时 <span class="fr">Le futur simple</span><span class="lv">A2</span></h3>
+    <p class="quick">书面与正式场合的将来时：预测、承诺、计划。词尾固定，难点只在<b>不规则词干</b>。</p>
+    <h4>词尾（所有动词通用）</h4>
+    <table>
+      <tr><th>人称</th><th>词尾</th><th class="fr">parler</th><th class="fr">finir</th><th class="fr">vendre</th></tr>
+      <tr><td>je</td><td>-ai</td><td class="fr">parlerai</td><td class="fr">finirai</td><td class="fr">vendrai</td></tr>
+      <tr><td>tu</td><td>-as</td><td class="fr">parleras</td><td class="fr">finiras</td><td class="fr">vendras</td></tr>
+      <tr><td>il</td><td>-a</td><td class="fr">parlera</td><td class="fr">finira</td><td class="fr">vendra</td></tr>
+      <tr><td>nous</td><td>-ons</td><td class="fr">parlerons</td><td class="fr">finirons</td><td class="fr">vendrons</td></tr>
+      <tr><td>vous</td><td>-ez</td><td class="fr">parlerez</td><td class="fr">finirez</td><td class="fr">vendrez</td></tr>
+      <tr><td>ils</td><td>-ont</td><td class="fr">parleront</td><td class="fr">finiront</td><td class="fr">vendront</td></tr>
+    </table>
+    <h4>高频不规则词干</h4>
+    <table>
+      <tr><th>动词</th><th>词干</th><th>je 形式</th><th>动词</th><th>词干</th><th>je 形式</th></tr>
+      <tr><td class="fr">être</td><td class="fr">ser-</td><td class="fr">serai</td><td class="fr">avoir</td><td class="fr">aur-</td><td class="fr">aurai</td></tr>
+      <tr><td class="fr">aller</td><td class="fr">ir-</td><td class="fr">irai</td><td class="fr">faire</td><td class="fr">fer-</td><td class="fr">ferai</td></tr>
+      <tr><td class="fr">pouvoir</td><td class="fr">pourr-</td><td class="fr">pourrai</td><td class="fr">vouloir</td><td class="fr">voudr-</td><td class="fr">voudrai</td></tr>
+      <tr><td class="fr">devoir</td><td class="fr">devr-</td><td class="fr">devrai</td><td class="fr">savoir</td><td class="fr">saur-</td><td class="fr">saurai</td></tr>
+      <tr><td class="fr">venir</td><td class="fr">viendr-</td><td class="fr">viendrai</td><td class="fr">voir</td><td class="fr">verr-</td><td class="fr">verrai</td></tr>
+      <tr><td class="fr">envoyer</td><td class="fr">enverr-</td><td class="fr">enverrai</td><td class="fr">tenir</td><td class="fr">tiendr-</td><td class="fr">tiendrai</td></tr>
+      <tr><td class="fr">prendre</td><td class="fr">prendr-</td><td class="fr">prendrai</td><td class="fr">recevoir</td><td class="fr">recevr-</td><td class="fr">recevrai</td></tr>
+    </table>
+    <div class="ex">
+      <div>L'année prochaine, je partirai au Canada.<span class="zh">明年我将去加拿大。</span></div>
+      <div>Nous serons en mesure de répondre demain.<span class="zh">我们明天能给出答复。</span></div>
+    </div>
+    <div class="warn"><b>易错：</b>以 <span class="fr-inline">-re</span> 结尾的动词要先去掉 e 再加词尾（vendre→vendr-）；<span class="fr-inline">si</span> 引导的条件从句里<strong>绝不能</strong>用简单将来时：说 <span class="fr-inline">Si j'ai le temps, je viendrai</span>，不说 "si j'aurai"。</div>
+  </article>
+
+  <article class="lesson" id="t-fa">
+    <h3>1.10 先将来时 <span class="fr">Le futur antérieur</span><span class="lv">B1–B2</span></h3>
+    <p class="quick">"将来之前已经完成"：多用于 <b>quand / dès que / après que / lorsque</b> 引导的从句，主句用简单将来时。</p>
+    <p><b>构成：</b>avoir / être 的简单将来时 + 过去分词 —— <span class="fr-inline">j'aurai fini</span>、<span class="fr-inline">elle sera partie</span>。</p>
+    <div class="ex">
+      <div>Quand tu auras terminé, appelle-moi.<span class="zh">你做完了给我打电话。</span></div>
+      <div>Dès que nous serons arrivés, nous te préviendrons.<span class="zh">我们一到就通知你。</span></div>
+      <div>Il aura oublié cette histoire dans un mois.<span class="zh">一个月后他就会忘掉这件事。（推测"大概已经"）</span></div>
+    </div>
+  </article>
+
+  <article class="lesson" id="t-ps">
+    <h3>1.11 简单过去时 <span class="fr">Le passé simple</span><span class="lv">B1 阅读</span></h3>
+    <p class="quick">书面叙述专用，口语里几乎绝迹，但小说、历史、新闻评论里随处可见。考 TEF/TCF 阅读必须认得。</p>
+    <h4>词尾</h4>
+    <table>
+      <tr><th></th><th>-er 组</th><th>-ir / -re 组</th><th>不规则（faire, prendre…）</th></tr>
+      <tr><td>je</td><td class="fr">-ai</td><td class="fr">-is</td><td class="fr">-s（je fis, je pris）</td></tr>
+      <tr><td>tu</td><td class="fr">-as</td><td class="fr">-is</td><td class="fr">-s</td></tr>
+      <tr><td>il</td><td class="fr">-a</td><td class="fr">-it</td><td class="fr">-t（il fit, il prit）</td></tr>
+      <tr><td>nous</td><td class="fr">-âmes</td><td class="fr">-îmes</td><td class="fr">-̂mes（nous fîmes）</td></tr>
+      <tr><td>vous</td><td class="fr">-âtes</td><td class="fr">-îtes</td><td class="fr">-̂tes</td></tr>
+      <tr><td>ils</td><td class="fr">-èrent</td><td class="fr">-irent</td><td class="fr">-rent（ils firent）</td></tr>
+    </table>
+    <p class="note">最常考的四个：<span class="fr-inline">être → je fus</span>、<span class="fr-inline">avoir → j'eus</span>、<span class="fr-inline">faire → je fis</span>、<span class="fr-inline">venir → je vins</span>。</p>
+    <div class="ex">
+      <div>Il ouvrit la porte et entra sans bruit.<span class="zh">他打开门，悄无声息地走了进去。</span></div>
+    </div>
+  </article>
+
+  <article class="lesson" id="t-pa">
+    <h3>1.12 先过去时 <span class="fr">Le passé antérieur</span><span class="lv">B2 阅读</span></h3>
+    <p class="quick">简单过去时的"过去之前"，只出现在书面文学里，常跟 <b>quand / après que / dès que</b>。</p>
+    <p><b>构成：</b>avoir / être 的简单过去时 + 过去分词 —— <span class="fr-inline">j'eus fini</span>、<span class="fr-inline">elle fut partie</span>。</p>
+    <div class="ex">
+      <div>Dès qu'il eut prononcé ces mots, tout le monde se tut.<span class="zh">他一说出这句话，全场安静下来。</span></div>
+    </div>
+  </article>
+</section>
+
+<section>
+  <h2 class="sec" id="verbs"><span class="n">二</span>动词与语式 Verbs &amp; Moods</h2>
+  <p class="seclead">时态说的是"什么时候"，语式说的是"说话人什么态度"：陈述、命令、假设、还是主观判断。法语的难点几乎都集中在这一层。</p>
+
+  <article class="lesson" id="v-types">
+    <h3>2.1 动词的分类 <span class="fr">Les types de verbes</span><span class="lv">A1–A2</span></h3>
+    <p class="quick">一个动词带不带宾语、带什么介词，决定了后面用代词还是从句——这是所有句法错误的根源。</p>
+    <table>
+      <tr><th>类别</th><th>特点</th><th>例</th></tr>
+      <tr><td>及物动词（直接）</td><td>直接跟宾语，无介词</td><td class="fr">J'achète <b>une voiture</b>. → Je <b>l'</b>achète.</td></tr>
+      <tr><td>及物动词（间接）</td><td>用 <b>à / de</b> 接宾语</td><td class="fr">Je parle <b>à</b> Marie. → Je <b>lui</b> parle.</td></tr>
+      <tr><td>不及物动词</td><td>不带宾语</td><td class="fr">Il dort. / Elle arrive.</td></tr>
+      <tr><td>代动词</td><td>带自反代词 se</td><td class="fr">se lever, s'appeler, se souvenir</td></tr>
+      <tr><td>助动词</td><td>只用来构成复合时态</td><td class="fr">avoir, être（也可作实义动词）</td></tr>
+    </table>
+    <div class="warn"><b>判断技巧：</b>把句子改成代词，用 <span class="fr-inline">le/la/les</span> 能替换 → 直接及物；必须用 <span class="fr-inline">lui/leur</span> → 间接及物。这个判断直接决定复合过去时要不要配合。</div>
+  </article>
+
+  <article class="lesson" id="v-inf">
+    <h3>2.2 不定式的用法 <span class="fr">L'infinitif</span><span class="lv">A2</span></h3>
+    <p class="quick">不定式是动词的"名词形态"，可以当主语、宾语、也能跟在介词后面。</p>
+    <ul>
+      <li><b>作主语：</b><span class="fr-inline">Fumer est interdit ici.</span> 这里禁止吸烟。</li>
+      <li><b>作宾语：</b><span class="fr-inline">Je veux partir.</span> 我想走。</li>
+      <li><b>表目的（代替 pour）：</b><span class="fr-inline">Je suis venu te voir.</span> 我来看看你。</li>
+      <li><b>命令/说明（书面）：</b><span class="fr-inline">Ne pas fumer. / Comment faire ?</span></li>
+    </ul>
+    <h4>背这 10 个搭配，能解决大部分介词错误</h4>
+    <div class="two">
+      <ul>
+        <li><b>+ de + 不定式：</b>essayer de, décider de, oublier de, refuser de, promettre de, éviter de, finir de</li>
+      </ul>
+      <ul>
+        <li><b>+ à + 不定式：</b>commencer à, apprendre à, réussir à, hésiter à, arriver à, aider à, penser à</li>
+      </ul>
+    </div>
+    <p class="note">还有一类直接接不定式，不加介词：<span class="fr-inline">vouloir, pouvoir, devoir, savoir, préférer, espérer, aimer mieux</span>。</p>
+    <div class="warn"><b>否定不定式：</b>两个词一起放在动词前 —— <span class="fr-inline">Je préfère <b>ne pas</b> sortir</span>（不是 "pas sortir"）。</div>
+  </article>
+
+  <article class="lesson" id="v-imp">
+    <h3>2.3 命令式 <span class="fr">L'impératif</span><span class="lv">A2</span></h3>
+    <p class="quick">只有三个人称（tu / nous / vous），主语不出现。</p>
+    <table>
+      <tr><th></th><th class="fr">parler</th><th class="fr">finir</th><th class="fr">être</th><th class="fr">avoir</th><th class="fr">aller</th><th class="fr">savoir</th><th class="fr">vouloir</th></tr>
+      <tr><td>tu</td><td class="fr">parle</td><td class="fr">finis</td><td class="fr">sois</td><td class="fr">aie</td><td class="fr">va</td><td class="fr">sache</td><td class="fr">veuille</td></tr>
+      <tr><td>nous</td><td class="fr">parlons</td><td class="fr">finissons</td><td class="fr">soyons</td><td class="fr">ayons</td><td class="fr">allons</td><td class="fr">sachons</td><td class="fr">voulons</td></tr>
+      <tr><td>vous</td><td class="fr">parlez</td><td class="fr">finissez</td><td class="fr">soyez</td><td class="fr">ayez</td><td class="fr">allez</td><td class="fr">sachez</td><td class="fr">veuillez</td></tr>
+    </table>
+    <h4>三条铁律</h4>
+    <ul>
+      <li><b>-er 动词的 tu 形式去掉 s：</b>tu parles → <span class="fr-inline">Parle !</span>（但后面接 y/en 时加回来：<span class="fr-inline">Vas-y !</span> <span class="fr-inline">Manges-en !</span>）</li>
+      <li><b>肯定命令的代词后置并用连字符：</b><span class="fr-inline">Donne-le-moi. / Parle-lui. / Prends-en.</span></li>
+      <li><b>否定命令的代词回到动词前：</b><span class="fr-inline">Ne le lui donne pas. / Ne t'en fais pas.</span></li>
+    </ul>
+    <div class="warn"><b>易错：</b>礼貌请求用 <span class="fr-inline">Veuillez + 不定式</span>（<span class="fr-inline">Veuillez patienter</span>），不要说 "veuillez patientez"。</div>
+  </article>
+
+  <article class="lesson" id="v-cond">
+    <h3>2.4 条件式 <span class="fr">Le conditionnel</span><span class="lv">A2–B1</span></h3>
+    <p class="quick">条件式 = 简单将来时的词干 + 未完成过去时的词尾（-ais/-ais/-ait/-ions/-iez/-aient）。它表达的常常不是"条件"，而是<b>礼貌、委婉和传闻</b>。</p>
+    <table>
+      <tr><th></th><th class="fr">parler</th><th class="fr">être</th><th class="fr">avoir</th><th class="fr">aller</th></tr>
+      <tr><td>je</td><td class="fr">parlerais</td><td class="fr">serais</td><td class="fr">aurais</td><td class="fr">irais</td></tr>
+      <tr><td>tu</td><td class="fr">parlerais</td><td class="fr">serais</td><td class="fr">aurais</td><td class="fr">irais</td></tr>
+      <tr><td>il</td><td class="fr">parlerait</td><td class="fr">serait</td><td class="fr">aurait</td><td class="fr">irait</td></tr>
+      <tr><td>nous</td><td class="fr">parlerions</td><td class="fr">serions</td><td class="fr">aurions</td><td class="fr">irions</td></tr>
+      <tr><td>vous</td><td class="fr">parleriez</td><td class="fr">seriez</td><td class="fr">auriez</td><td class="fr">iriez</td></tr>
+      <tr><td>ils</td><td class="fr">parleraient</td><td class="fr">seraient</td><td class="fr">auraient</td><td class="fr">iraient</td></tr>
+    </table>
+    <h4>四种用法</h4>
+    <ul>
+      <li><b>礼貌请求：</b><span class="fr-inline">Pourriez-vous m'aider ?</span> 您能帮我一下吗？</li>
+      <li><b>假设的结果：</b><span class="fr-inline">Si j'étais riche, je voyagerais.</span> 如果我有钱，我就去旅行。</li>
+      <li><b>传闻/不确定（新闻常用）：</b><span class="fr-inline">Selon la presse, il serait déjà parti.</span> 据媒体报道，他可能已经走了。</li>
+      <li><b>委婉的愿望与建议：</b><span class="fr-inline">J'aimerais te voir. / Tu devrais te reposer.</span></li>
+    </ul>
+    <h4>过去条件式</h4>
+    <p><b>avoir / être 的条件式现在时 + 过去分词</b>：<span class="fr-inline">j'aurais fini</span>、<span class="fr-inline">elle serait venue</span>。用于 si 三式的后半句，或表示"本该做而没做"。</p>
+    <div class="ex">
+      <div>Si tu m'avais prévenu, j'aurais pu venir.<span class="zh">你要是提前告诉我，我本来能来的。</span></div>
+    </div>
+    <div class="warn"><b>易错：</b><span class="fr-inline">si</span> 从句里不能用条件式：说 <span class="fr-inline">Si j'avais le temps, je le ferais</span>，不说 "si j'aurais"。</div>
+  </article>
+
+  <article class="lesson" id="v-subj">
+    <h3>2.5 虚拟式 <span class="fr">Le subjonctif présent</span><span class="lv">A2–B1</span></h3>
+    <p class="quick">虚拟式不是时态，而是"主观语气"：当主句表达必要、情感、愿望、怀疑、评价时，从句用虚拟式。</p>
+    <h4>构成：ils 现在时去掉 -ent，加 -e/-es/-e/-ions/-iez/-ent</h4>
+    <table>
+      <tr><th></th><th class="fr">parler</th><th class="fr">finir</th><th class="fr">être</th><th class="fr">avoir</th><th class="fr">aller</th><th class="fr">faire</th></tr>
+      <tr><td>que je</td><td class="fr">parle</td><td class="fr">finisse</td><td class="fr">sois</td><td class="fr">aie</td><td class="fr">aille</td><td class="fr">fasse</td></tr>
+      <tr><td>que tu</td><td class="fr">parles</td><td class="fr">finisses</td><td class="fr">sois</td><td class="fr">aies</td><td class="fr">ailles</td><td class="fr">fasses</td></tr>
+      <tr><td>qu'il</td><td class="fr">parle</td><td class="fr">finisse</td><td class="fr">soit</td><td class="fr">ait</td><td class="fr">aille</td><td class="fr">fasse</td></tr>
+      <tr><td>que nous</td><td class="fr">parlions</td><td class="fr">finissions</td><td class="fr">soyons</td><td class="fr">ayons</td><td class="fr">allions</td><td class="fr">fassions</td></tr>
+      <tr><td>que vous</td><td class="fr">parliez</td><td class="fr">finissiez</td><td class="fr">soyez</td><td class="fr">ayez</td><td class="fr">alliez</td><td class="fr">fassiez</td></tr>
+      <tr><td>qu'ils</td><td class="fr">parlent</td><td class="fr">finissent</td><td class="fr">soient</td><td class="fr">aient</td><td class="fr">aillent</td><td class="fr">fassent</td></tr>
+    </table>
+    <p class="note">另外三个抢手的：<span class="fr-inline">pouvoir → puisse</span>、<span class="fr-inline">savoir → sache</span>、<span class="fr-inline">vouloir → veuille</span>。</p>
+    <h4>什么时候必须用</h4>
+    <div class="ex">
+      <div>Il faut que tu partes maintenant.<span class="zh">你现在必须走了。（必要性）</span></div>
+      <div>Je suis content que tu sois là.<span class="zh">你在我很高兴。（情感）</span></div>
+      <div>Je doute qu'il vienne.<span class="zh">我怀疑他会来。（怀疑）</span></div>
+      <div>Bien qu'il soit fatigué, il continue.<span class="zh">尽管累了，他还在继续。（让步连词）</span></div>
+      <div>Je cherche quelqu'un qui parle chinois.<span class="zh">我在找一个会说中文的人。（先行词不确定）</span></div>
+    </div>
+    <div class="warn"><b>三个前提：</b>① 有 <span class="fr-inline">que</span> 引导的从句；② <b>两个不同主语</b>（同主语用不定式：<span class="fr-inline">Je suis content d'être là</span>）；③ 主句表达的是主观态度，不是客观事实。</div>
+  </article>
+
+  <article class="lesson" id="v-trig">
+    <h3>2.6 虚拟式的触发词 <span class="fr">Les déclencheurs du subjonctif</span><span class="lv">B1</span></h3>
+    <p class="quick">记住这张对照表，看到左边就用虚拟式，看到右边就<b>不要</b>用。</p>
+    <table>
+      <tr><th>必须虚拟式</th><th>用直陈式</th></tr>
+      <tr><td>il faut que（必须）、il est nécessaire que</td><td>il est certain / évident / vrai que（确定、显然）</td></tr>
+      <tr><td>vouloir que、souhaiter que、désirer que（愿望）</td><td>espérer que、croire que、penser que（肯定句）</td></tr>
+      <tr><td>douter que、il est possible que、il se peut que（怀疑、可能）</td><td>parce que、puisque、comme（原因）</td></tr>
+      <tr><td>bien que、quoique、avant que、pour que、afin que、à condition que</td><td>après que、pendant que、dès que（事实性时间）</td></tr>
+      <tr><td>être content / triste / surpris que（情感）</td><td>il paraît que、il me semble que（据称）</td></tr>
+      <tr><td>le plus / le moins … que（最高级评价）</td><td>—</td></tr>
+    </table>
+    <div class="tip"><b>否定会翻转：</b><span class="fr-inline">Je pense qu'il vient</span>（直陈）→ <span class="fr-inline">Je ne pense pas qu'il <b>vienne</b></span>（虚拟）。<span class="fr-inline">Il est certain que</span> 变否定后同样要虚拟式。</div>
+  </article>
+
+  <article class="lesson" id="v-pron">
+    <h3>2.7 代动词 <span class="fr">Les verbes pronominaux</span><span class="lv">A2</span></h3>
+    <p class="quick">带 se 的动词。自反代词随人称变化，否定时它在动词前，命令式肯定时跑到动词后。</p>
+    <table>
+      <tr><th>类型</th><th>含义</th><th>例</th></tr>
+      <tr><td>自反</td><td>动作作用于自己</td><td class="fr">Je me lave.（我洗自己）</td></tr>
+      <tr><td>相互</td><td>彼此</td><td class="fr">Ils se parlent.（他们互相说话）</td></tr>
+      <tr><td>被动</td><td>= 被动态</td><td class="fr">Ce livre se vend bien.（这本书很好卖）</td></tr>
+      <tr><td>绝对（习惯性）</td><td>没有 se 就不成立</td><td class="fr">se souvenir de, s'en aller, s'ennuyer</td></tr>
+    </table>
+    <h4>变位（以 se lever 为例）</h4>
+    <p class="fr-inline">je me lève · tu te lèves · il se lève · nous nous levons · vous vous levez · ils se lèvent</p>
+    <h4>复合过去时的配合</h4>
+    <div class="ex">
+      <div>Elle s'est lavée.<span class="zh">她洗了澡。（自反代词是直接宾语 → 配合）</span></div>
+      <div>Elle s'est lavé les mains.<span class="zh">她洗了手。（ les mains 是直接宾语 → 不配合）</span></div>
+      <div>Ils se sont parlé.<span class="zh">他们交谈了。（parler à qqn → se 是间接宾语 → 不配合）</span></div>
+    </div>
+    <div class="warn"><b>命令式：</b><span class="fr-inline">Lève-toi !</span> / <span class="fr-inline">Levons-nous !</span> / <span class="fr-inline">Ne te lève pas !</span></div>
+  </article>
+
+  <article class="lesson" id="v-passif">
+    <h3>2.8 被动语态 <span class="fr">La voix passive</span><span class="lv">B1</span></h3>
+    <p class="quick">公式：<b>être（变位随主语）+ 过去分词（跟主语配合）+ par/de + 施动者</b>。</p>
+    <table>
+      <tr><th>主动</th><th>被动</th></tr>
+      <tr><td class="fr">Le directeur signe le contrat.</td><td class="fr">Le contrat est signé par le directeur.</td></tr>
+      <tr><td class="fr">Ils ont construit la maison.</td><td class="fr">La maison a été construite par eux.</td></tr>
+      <tr><td class="fr">On vendra ces appartements.</td><td class="fr">Ces appartements seront vendus.</td></tr>
+    </table>
+    <ul>
+      <li><b>只有直接及物动词能变被动</b>；间接及物动词不行（不能说 "Il est parlé à"）。</li>
+      <li><b>par vs de：</b>具体施动者用 par；表达情感、状态、伴随时多用 de（<span class="fr-inline">Il est aimé de tous</span>）。</li>
+      <li><b>避免被动：</b>口语常用 <span class="fr-inline">on</span> 或代动词（<span class="fr-inline">On parle français ici / Le français se parle ici</span>）。</li>
+    </ul>
+  </article>
+
+  <article class="lesson" id="v-part">
+    <h3>2.9 分词与副动词 <span class="fr">Participe &amp; gérondif</span><span class="lv">B1</span></h3>
+    <table>
+      <tr><th>形式</th><th>构成</th><th>功能</th><th>例</th></tr>
+      <tr><td>现在分词</td><td>nous 词干 + -ant</td><td>相当于 qui + 动词，书面</td><td class="fr">Les élèves parlant anglais…</td></tr>
+      <tr><td>过去分词</td><td>见 1.3</td><td>构成复合时态；作形容词</td><td class="fr">une porte fermée</td></tr>
+      <tr><td>复合分词</td><td>ayant / étant + 过去分词</td><td>先发生的动作</td><td class="fr">Ayant fini, il est sorti.</td></tr>
+      <tr><td>副动词</td><td><b>en</b> + 现在分词</td><td>同时、方式、条件</td><td class="fr">Il lit en marchant.</td></tr>
+    </table>
+    <h4>副动词的三种意思</h4>
+    <div class="ex">
+      <div>Elle écoute de la musique en travaillant.<span class="zh">她一边工作一边听音乐。（同时）</span></div>
+      <div>Il a réussi en travaillant beaucoup.<span class="zh">他靠努力通过了。（方式）</span></div>
+      <div>En arrivant tôt, tu trouveras une place.<span class="zh">早点到就能有位置。（条件）</span></div>
+    </div>
+    <div class="warn"><b>核心区别：</b>现在分词/复合分词的主语必须和主句主语一致；副动词前面必须有 <span class="fr-inline">en</span>，两者不能混用（"en étant" 是复合分词的副动词形式，考试里很少用）。</div>
+  </article>
+</section>
+
+<section>
+  <h2 class="sec" id="pos"><span class="n">三</span>词性 Parts of Speech</h2>
+  <p class="seclead">法语一半的错误来自"性数配合"。这一章把名词、冠词、形容词、代词四条线一次理清。</p>
+
+  <article class="lesson" id="p-noun">
+    <h3>3.1 名词：阴阳性与复数 <span class="fr">Le nom</span><span class="lv">A1</span></h3>
+    <p class="quick">名词的性是"记单词的一部分"，但词尾有明显规律，能覆盖七八成。</p>
+    <table>
+      <tr><th>多半是阴性（词尾）</th><th>多半是阳性（词尾）</th></tr>
+      <tr><td>-tion / -sion（la nation）</td><td>-ment（le mouvement）</td></tr>
+      <tr><td>-té（la liberté）</td><td>-age（le voyage）</td></tr>
+      <tr><td>-ette / -ance / -ence（la chance）</td><td>-isme（le tourisme）</td></tr>
+      <tr><td>-ure / -ie / -tude（la culture）</td><td>-eau / -ou / -er（le bateau）</td></tr>
+    </table>
+    <p class="note">高频例外：<span class="fr-inline">le problème, le système, le musée, le lycée, le voyage, la page, la plage, l'image</span>。</p>
+    <h4>复数构成</h4>
+    <table>
+      <tr><th>规则</th><th>例</th></tr>
+      <tr><td>一般加 -s</td><td class="fr">un livre → des livres</td></tr>
+      <tr><td>以 -s/-x/-z 结尾不变</td><td class="fr">un cours → des cours</td></tr>
+      <tr><td>-eau/-au/-eu 加 -x</td><td class="fr">un gâteau → des gâteaux</td></tr>
+      <tr><td>-al → -aux</td><td class="fr">un journal → des journaux（例外：des bals, des festivals）</td></tr>
+      <tr><td>不规则</td><td class="fr">un œil → des yeux；monsieur → messieurs；travail → travaux</td></tr>
+    </table>
+  </article>
+
+  <article class="lesson" id="p-art">
+    <h3>3.2 冠词 <span class="fr">Les articles</span><span class="lv">A1</span></h3>
+    <p class="quick">法语几乎每个名词前都要有冠词，而且冠词会告诉你"特指、泛指、还是不可数"。</p>
+    <table>
+      <tr><th>类型</th><th>阳性</th><th>阴性</th><th>复数</th><th>用法</th></tr>
+      <tr><td>定冠词</td><td class="fr">le / l'</td><td class="fr">la / l'</td><td class="fr">les</td><td>已知、特指、总体</td></tr>
+      <tr><td>不定冠词</td><td class="fr">un</td><td class="fr">une</td><td class="fr">des</td><td>第一次提到、不确定</td></tr>
+      <tr><td>部分冠词</td><td class="fr">du / de l'</td><td class="fr">de la / de l'</td><td class="fr">des</td><td>不可数（水、面包、勇气）</td></tr>
+    </table>
+    <h4>四个必须记住的变化</h4>
+    <ul>
+      <li><b>缩合：</b>à + le = <span class="fr-inline">au</span>；à + les = <span class="fr-inline">aux</span>；de + le = <span class="fr-inline">du</span>；de + les = <span class="fr-inline">des</span>。</li>
+      <li><b>否定变 de：</b><span class="fr-inline">J'ai un chat → Je n'ai pas <b>de</b> chat</span>（但 être 后不变：<span class="fr-inline">Ce n'est pas un chat</span>）。</li>
+      <li><b>职业、身份前不加冠词：</b><span class="fr-inline">Il est médecin.</span> 但带形容词时要加：<span class="fr-inline">C'est un excellent médecin</span>。</li>
+      <li><b>国名与地名：</b>阴性国名用 <span class="fr-inline">en</span>（en France），阳性用 <span class="fr-inline">au</span>（au Canada），复数用 <span class="fr-inline">aux</span>（aux États-Unis），城市用 <span class="fr-inline">à</span>（à Paris）。</li>
+    </ul>
+  </article>
+
+  <article class="lesson" id="p-adj">
+    <h3>3.3 形容词 <span class="fr">L'adjectif</span><span class="lv">A1–A2</span></h3>
+    <p class="quick">形容词要跟名词的性和数配合，位置还会改变含义。</p>
+    <h4>阴阳性词尾</h4>
+    <table>
+      <tr><th>词尾</th><th>变化</th><th>例</th></tr>
+      <tr><td>一般</td><td>+ e</td><td class="fr">grand → grande</td></tr>
+      <tr><td>-eux</td><td>-euse</td><td class="fr">heureux → heureuse</td></tr>
+      <tr><td>-f</td><td>-ve</td><td class="fr">actif → active</td></tr>
+      <tr><td>-er</td><td>-ère</td><td class="fr">premier → première</td></tr>
+      <tr><td>-el/-eil/-en/-on</td><td>双写 + e</td><td class="fr">bon → bonne；ancien → ancienne；gentil → gentille</td></tr>
+      <tr><td>不规则</td><td>—</td><td class="fr">beau/belle, vieux/vieille, nouveau/nouvelle, blanc/blanche</td></tr>
+    </table>
+    <h4>位置：短、常见、评价性的放前面（BANGS）</h4>
+    <p class="note"><b>B</b>eauté, <b>A</b>ge, <b>N</b>ombre, <b>G</b>oodness（bon/mauvais）, <b>S</b>ize —— 即 <span class="fr-inline">un <b>beau</b> <b>grand</b> <b>vieux</b> <b>petit</b> homme</span> 这类词前置；颜色、国籍、分词类形容词后置。</p>
+    <table>
+      <tr><th>前置的含义</th><th>后置的含义</th></tr>
+      <tr><td class="fr">un grand homme（伟人）</td><td class="fr">un homme grand（高个子男人）</td></tr>
+      <tr><td class="fr">mon ancienne école（我以前的学校）</td><td class="fr">une école ancienne（一所老学校）</td></tr>
+      <tr><td class="fr">un cher ami（亲爱的朋友）</td><td class="fr">un livre cher（一本贵的书）</td></tr>
+    </table>
+    <h4>比较级与最高级</h4>
+    <p class="fr-inline">plus / moins / aussi + 形容词 + que</p>
+    <div class="ex">
+      <div>Elle est plus grande que moi.<span class="zh">她比我高。</span></div>
+      <div>C'est le meilleur choix.<span class="zh">这是最好的选择。（bon → meilleur）</span></div>
+    </div>
+  </article>
+
+  <article class="lesson" id="p-adv">
+    <h3>3.4 副词 <span class="fr">L'adverbe</span><span class="lv">A2</span></h3>
+    <p class="quick">副词不变位、不配合，负责修饰动词、形容词或整个句子。</p>
+    <h4>-ment 的构成</h4>
+    <table>
+      <tr><th>形容词结尾</th><th>规则</th><th>例</th></tr>
+      <tr><td>辅音结尾</td><td>阴性形式 + -ment</td><td class="fr">lent → lente → lentement</td></tr>
+      <tr><td>元音结尾</td><td>直接 + -ment</td><td class="fr">vrai → vraiment</td></tr>
+      <tr><td>-ent / -ant</td><td>-emment / -amment</td><td class="fr">récent → récemment；courant → couramment</td></tr>
+      <tr><td>-é / -i / -u</td><td>直接 + -ment</td><td class="fr">vrai → vraiment；poli → poliment</td></tr>
+      <tr><td>以 -e 结尾</td><td>去 e + -ment</td><td class="fr">facile → facilement</td></tr>
+    </table>
+    <h4>位置</h4>
+    <ul>
+      <li>修饰动词：一般放动词后 —— <span class="fr-inline">Il travaille <b>rapidement</b>.</span></li>
+      <li>复合时态：放助动词和过去分词之间 —— <span class="fr-inline">Il a <b>bien</b> travaillé.</span></li>
+      <li>短副词（bien, mal, déjà, souvent, toujours）也可放助动词前 —— <span class="fr-inline">Il a <b>déjà</b> mangé.</span></li>
+      <li>修饰形容词或副词：放前面 —— <span class="fr-inline">très gentil, trop vite</span>。</li>
+    </ul>
+    <p class="note">不规则：<span class="fr-inline">bon → bien</span>（不是 bonnement）；<span class="fr-inline">mauvais → mal</span>；比较级 <span class="fr-inline">bien → mieux</span>、最高级 <span class="fr-inline">le mieux</span>。</p>
+  </article>
+
+  <article class="lesson" id="p-prep">
+    <h3>3.5 介词 <span class="fr">Les prépositions</span><span class="lv">A1–B1</span></h3>
+    <p class="quick">介词本身不难，难的是"哪个动词配哪个介词"。这一节按功能记。</p>
+    <h4>地点</h4>
+    <table>
+      <tr><th>介词</th><th>用法</th><th>例</th></tr>
+      <tr><td class="fr">à</td><td>城市、具体地点、目的地</td><td class="fr">à Paris, à la gare, aller à l'école</td></tr>
+      <tr><td class="fr">en</td><td>阴性国名、大区、交通工具</td><td class="fr">en France, en voiture, en train</td></tr>
+      <tr><td class="fr">au / aux</td><td>阳性国名、复数国名</td><td class="fr">au Canada, aux États-Unis</td></tr>
+      <tr><td class="fr">dans</td><td>内部空间、时间（多久后）</td><td class="fr">dans la boîte, dans deux jours</td></tr>
+      <tr><td class="fr">sur / sous</td><td>上面 / 下面（接触）</td><td class="fr">sur la table, sous le lit</td></tr>
+      <tr><td class="fr">chez</td><td>某人家、某机构</td><td class="fr">chez moi, chez le médecin</td></tr>
+    </table>
+    <h4>时间</h4>
+    <table>
+      <tr><th>介词</th><th>含义</th><th>例</th></tr>
+      <tr><td class="fr">depuis</td><td>自从（持续到现在）</td><td class="fr">depuis 2020 / depuis deux ans</td></tr>
+      <tr><td class="fr">pendant</td><td>在……期间（有长度）</td><td class="fr">pendant trois mois</td></tr>
+      <tr><td class="fr">pour</td><td>打算持续多久</td><td class="fr">Je pars pour une semaine.</td></tr>
+      <tr><td class="fr">il y a</td><td>……以前</td><td class="fr">il y a deux ans</td></tr>
+      <tr><td class="fr">dans</td><td>……之后（将来）</td><td class="fr">dans une heure</td></tr>
+      <tr><td class="fr">en</td><td>用多久完成</td><td class="fr">en deux heures（两小时内做完）</td></tr>
+    </table>
+    <h4>动词 + 介词固定搭配</h4>
+    <p class="fr-inline">penser <b>à</b> qqch · parler <b>de</b> qqn · dépendre <b>de</b> · compter <b>sur</b> · s'intéresser <b>à</b> · avoir besoin <b>de</b> · être fier <b>de</b> · jouer <b>à</b>（运动）/ <b>de</b>（乐器）</p>
+  </article>
+
+  <article class="lesson" id="p-conj">
+    <h3>3.6 连词 <span class="fr">Les conjonctions</span><span class="lv">A2–B1</span></h3>
+    <p class="quick">并列连词连接同级成分；从属连词带出一个完整的从句，还要注意后面用直陈还是虚拟式。</p>
+    <table>
+      <tr><th>并列连词</th><th>含义</th><th>例</th></tr>
+      <tr><td class="fr">mais</td><td>但是</td><td class="fr">Je viens, mais je pars tôt.</td></tr>
+      <tr><td class="fr">ou</td><td>或者</td><td class="fr">Thé ou café ?</td></tr>
+      <tr><td class="fr">et</td><td>和</td><td class="fr">Toi et moi.</td></tr>
+      <tr><td class="fr">donc</td><td>所以</td><td class="fr">Je pense, donc je suis.</td></tr>
+      <tr><td class="fr">or</td><td>然而（书面）</td><td class="fr">Il pleut, or nous devons sortir.</td></tr>
+      <tr><td class="fr">ni</td><td>也不（配合 ne）</td><td class="fr">Je ne fume ni ne bois.</td></tr>
+      <tr><td class="fr">car</td><td>因为（书面，不能放句首）</td><td class="fr">Je reste, car il pleut.</td></tr>
+    </table>
+    <h4>从属连词 + 语气</h4>
+    <table>
+      <tr><th>关系</th><th>连词</th><th>语气</th></tr>
+      <tr><td>原因</td><td class="fr">parce que, puisque, comme</td><td>直陈</td></tr>
+      <tr><td>时间</td><td class="fr">quand, lorsque, dès que, pendant que, après que</td><td>直陈</td></tr>
+      <tr><td>目的</td><td class="fr">pour que, afin que</td><td><b>虚拟</b></td></tr>
+      <tr><td>让步</td><td class="fr">bien que, quoique, même si（+直陈）</td><td><b>虚拟</b>（même si 除外）</td></tr>
+      <tr><td>条件</td><td class="fr">si, à condition que</td><td>si + 直陈；à condition que + 虚拟</td></tr>
+    </table>
+    <div class="warn"><b>易错：</b><span class="fr-inline">parce que</span> 回答"为什么"，<span class="fr-inline">puisque</span> 表示"既然（双方已知）"，<span class="fr-inline">comme</span> 只能放句首。</div>
+  </article>
+
+  <article class="lesson" id="p-pro">
+    <h3>3.7 代词系统 <span class="fr">Les pronoms</span><span class="lv">A1–B1</span></h3>
+    <p class="quick">法语代词是"位置游戏"：先记形式，再记顺序，最后记命令式的特例。</p>
+    <table>
+      <tr><th>类型</th><th>形式</th><th>例</th></tr>
+      <tr><td>主语</td><td class="fr">je, tu, il/elle/on, nous, vous, ils/elles</td><td class="fr">Il parle.</td></tr>
+      <tr><td>直接宾语</td><td class="fr">me, te, le, la, nous, vous, les</td><td class="fr">Je le vois.（我看见他/它）</td></tr>
+      <tr><td>间接宾语</td><td class="fr">me, te, lui, nous, vous, leur</td><td class="fr">Je lui parle.（我跟他说话）</td></tr>
+      <tr><td>副代词 y</td><td>代替 à + 地点/事物</td><td class="fr">J'y vais. / Je pense à lui → J'y pense.</td></tr>
+      <tr><td>副代词 en</td><td>代替 de + 名词、数量</td><td class="fr">J'en ai deux. / Je m'en souviens.</td></tr>
+      <tr><td>重读代词</td><td class="fr">moi, toi, lui, elle, nous, vous, eux, elles</td><td class="fr">C'est pour moi. / Moi, je pense…</td></tr>
+      <tr><td>关系代词</td><td class="fr">qui, que, dont, où, lequel</td><td class="fr">L'homme qui parle…</td></tr>
+      <tr><td>主有代词</td><td class="fr">le mien, la tienne, les siens…</td><td class="fr">Ton stylo est ici, le mien est perdu.</td></tr>
+      <tr><td>指示代词</td><td class="fr">celui, celle, ceux, celles (+ -ci/-là)</td><td class="fr">Je préfère celui-ci.</td></tr>
+      <tr><td>疑问代词</td><td class="fr">qui, que, quoi, lequel</td><td class="fr">Qui vient ? / Lequel choisis-tu ?</td></tr>
+      <tr><td>泛指代词</td><td class="fr">on, chacun, quelque chose, personne, rien, tout</td><td class="fr">Tout le monde est là.</td></tr>
+    </table>
+    <h4>多个代词同时出现时的顺序</h4>
+    <p class="fr-inline">me / te / se / nous / vous → le / la / les → lui / leur → y → en</p>
+    <div class="ex">
+      <div>Il me le donne.<span class="zh">他把它给我。</span></div>
+      <div>Je le lui ai déjà dit.<span class="zh">我已经跟他说过这事了。</span></div>
+      <div>Il y en a beaucoup.<span class="zh">那儿有很多。</span></div>
+      <div>Donne-le-moi !<span class="zh">把它给我！（命令式肯定：代词后置）</span></div>
+    </div>
+    <div class="warn"><b>高频错误：</b>① 间接宾语只用 <span class="fr-inline">lui/leur</span>，不要写 "je le lui parle" 之外的错配；② <span class="fr-inline">y</span> 指地点、<span class="fr-inline">en</span> 指数量，二者不能互换；③ 命令式否定时全部回到动词前：<span class="fr-inline">Ne le lui donne pas.</span></div>
+  </article>
+</section>
+
+
+<section>
+  <h2 class="sec" id="syntax"><span class="n">四</span>句子结构 Sentence Structure</h2>
+  <p class="seclead">法语句子的骨架是"S + V + O"，但否定、疑问、代词、从句都在这个骨架上做手脚。这一章按"从简单句到复合句"排。</p>
+
+  <article class="lesson" id="s-decl">
+    <h3>4.1 陈述句语序 <span class="fr">La phrase déclarative</span><span class="lv">A1</span></h3>
+    <p class="quick">主语不能省：法语靠"主语 + 变位动词"这对搭档说话，<span class="fr-inline">Je</span> 不能像英语 I 那样随便省略。</p>
+    <div class="ex">
+      <div>Je travaille à Hangzhou.<span class="zh">我在杭州工作。</span></div>
+      <div>Marie et Paul habitent à Lyon.<span class="zh">玛丽和保罗住在里昂。</span></div>
+      <div>Il me donne le livre.<span class="zh">他把书给我。（宾语代词在动词前）</span></div>
+    </div>
+    <ul>
+      <li>宾语代词 <span class="fr-inline">le/la/les/lui/leur/y/en</span> 一律在变位动词<b>前</b>。</li>
+      <li>否定 <span class="fr-inline">ne…pas</span> 夹住变位动词。</li>
+      <li>状语位置相对自由：<span class="fr-inline">Hier, j'ai vu Marie. / J'ai vu Marie hier.</span></li>
+    </ul>
+  </article>
+
+  <article class="lesson" id="s-neg">
+    <h3>4.2 否定句 <span class="fr">La négation simple</span><span class="lv">A1</span></h3>
+    <p class="quick">公式：<b>ne + 动词 + pas</b>。复合时态里 pas 跑到过去分词前，不定式则两个词一起放前面。</p>
+    <table>
+      <tr><th>结构</th><th>示例</th></tr>
+      <tr><td>现在时</td><td class="fr">Je <b>ne</b> comprends <b>pas</b>.</td></tr>
+      <tr><td>复合过去时</td><td class="fr">Je <b>n'</b>ai <b>pas</b> compris.</td></tr>
+      <tr><td>不定式</td><td class="fr">Je préfère <b>ne pas</b> sortir.</td></tr>
+      <tr><td>将来时</td><td class="fr">Il <b>ne</b> viendra <b>pas</b>.</td></tr>
+    </table>
+    <div class="tip"><b>口语规则：</b>日常口语常省略 ne（<span class="fr-inline">Je comprends pas</span>），但 TEF/TCF 写作必须写全。</div>
+  </article>
+
+  <article class="lesson" id="s-neg2">
+    <h3>4.3 复合否定 <span class="fr">La négation complexe</span><span class="lv">A2</span></h3>
+    <table>
+      <tr><th>否定词</th><th>含义</th><th>例</th></tr>
+      <tr><td class="fr">ne…jamais</td><td>从不</td><td class="fr">Je ne fume jamais.</td></tr>
+      <tr><td class="fr">ne…plus</td><td>不再</td><td class="fr">Il ne travaille plus ici.</td></tr>
+      <tr><td class="fr">ne…rien</td><td>什么都不</td><td class="fr">Je ne vois rien.</td></tr>
+      <tr><td class="fr">ne…personne</td><td>没有人</td><td class="fr">Je ne connais personne.</td></tr>
+      <tr><td class="fr">ne…aucun(e)</td><td>没有任何</td><td class="fr">Je n'ai aucune idée.</td></tr>
+      <tr><td class="fr">ne…nulle part</td><td>哪儿都不</td><td class="fr">Je ne le trouve nulle part.</td></tr>
+      <tr><td class="fr">ne…que</td><td>只（不是否定！）</td><td class="fr">Je n'ai que dix euros.</td></tr>
+    </table>
+    <h4>三个易错点</h4>
+    <ul>
+      <li><b>personne / rien 可以作主语：</b><span class="fr-inline">Personne n'est venu. / Rien ne marche.</span>（此时只保留 n'）</li>
+      <li><b>可以叠加：</b><span class="fr-inline">Il ne dit plus jamais rien.</span> 他再也不说什么了。</li>
+      <li><b>复合时态中否定词夹住助动词：</b><span class="fr-inline">Je n'ai rien vu.</span></li>
+    </ul>
+    <div class="warn"><b>别混：</b><span class="fr-inline">pas encore</span>（还没有）≠ <span class="fr-inline">ne…plus</span>（不再）。<span class="fr-inline">Il n'est pas encore arrivé</span>（还没到）/ <span class="fr-inline">Il n'est plus là</span>（不在了）。</div>
+  </article>
+
+  <article class="lesson" id="s-quest">
+    <h3>4.4 疑问句 <span class="fr">L'interrogation</span><span class="lv">A1</span></h3>
+    <p class="quick">三种问法，礼貌程度递增：语调 → est-ce que → 倒装。</p>
+    <table>
+      <tr><th>方式</th><th>示例</th><th>语域</th></tr>
+      <tr><td>语调</td><td class="fr">Tu viens ?</td><td>最口语</td></tr>
+      <tr><td>est-ce que</td><td class="fr">Est-ce que tu viens ?</td><td>通用、安全</td></tr>
+      <tr><td>倒装</td><td class="fr">Viens-tu ?</td><td>书面/正式</td></tr>
+      <tr><td>名词主语倒装</td><td class="fr">Marie vient-elle ?</td><td>正式（保留代词）</td></tr>
+    </table>
+    <h4>疑问词</h4>
+    <table>
+      <tr><th>疑问词</th><th>问什么</th><th>例</th></tr>
+      <tr><td class="fr">qui</td><td>人（主语）</td><td class="fr">Qui parle ?</td></tr>
+      <tr><td class="fr">que / qu'est-ce que</td><td>物（宾语）</td><td class="fr">Qu'est-ce que tu fais ?</td></tr>
+      <tr><td class="fr">quoi</td><td>物（口语、介词后）</td><td class="fr">Tu fais quoi ? / Avec quoi ?</td></tr>
+      <tr><td class="fr">où / quand / comment / pourquoi</td><td>地点/时间/方式/原因</td><td class="fr">Où habites-tu ?</td></tr>
+      <tr><td class="fr">combien</td><td>数量</td><td class="fr">Combien ça coûte ?</td></tr>
+      <tr><td class="fr">quel(le)(s)</td><td>哪一个（+ 名词）</td><td class="fr">Quelle heure est-il ?</td></tr>
+    </table>
+    <div class="warn"><b>易错：</b>① <span class="fr-inline">qu'est-ce que</span> 后面接完整句子，<span class="fr-inline">qu'est-ce qui</span> 作主语；② 介词 + 人用 <span class="fr-inline">qui</span>（<span class="fr-inline">Avec qui parles-tu ?</span>），介词 + 物用 <span class="fr-inline">quoi</span>；③ 倒装只在主谓之间加连字符，<span class="fr-inline">-t-</span> 只加在 il/elle/on 前（<span class="fr-inline">Parle-t-il ?</span>）。</div>
+  </article>
+
+  <article class="lesson" id="s-excl">
+    <h3>4.5 感叹句 <span class="fr">La phrase exclamative</span><span class="lv">A2</span></h3>
+    <table>
+      <tr><th>结构</th><th>例</th><th>中文</th></tr>
+      <tr><td class="fr">Quel(le)(s) + 名词 !</td><td class="fr">Quel beau jour !</td><td>多好的一天！</td></tr>
+      <tr><td class="fr">Comme + 形容词/副词 !</td><td class="fr">Comme c'est gentil !</td><td>真贴心！</td></tr>
+      <tr><td class="fr">Que + 形容词 !</td><td class="fr">Qu'il est grand !</td><td>他真高！</td></tr>
+      <tr><td class="fr">Combien + 名词 !</td><td class="fr">Combien de monde !</td><td>人真多！</td></tr>
+      <tr><td>直接语调</td><td class="fr">C'est incroyable !</td><td>太不可思议了！</td></tr>
+    </table>
+    <p class="note"><span class="fr-inline">quel</span> 要和后面名词配合：<span class="fr-inline">Quelle chance !</span>（阴性）、<span class="fr-inline">Quels idiots !</span>（阳性复数）。</p>
+  </article>
+
+  <article class="lesson" id="s-cplx">
+    <h3>4.6 复合句 <span class="fr">La phrase complexe</span><span class="lv">A2–B1</span></h3>
+    <p class="quick">两个以上"主谓结构"组成的句子，靠<b>并列</b>（对等）或<b>从属</b>（主句 + 从句）连接。</p>
+    <table>
+      <tr><th>从句类型</th><th>引导词</th><th>例</th></tr>
+      <tr><td>关系从句（修饰名词）</td><td class="fr">qui, que, où, dont</td><td class="fr">Le film <b>que</b> j'ai vu était long.</td></tr>
+      <tr><td>名词性从句（作主/宾语）</td><td class="fr">que, si</td><td class="fr">Je pense <b>qu'</b>il viendra.</td></tr>
+      <tr><td>状语从句（时间、原因…）</td><td class="fr">quand, parce que, si…</td><td class="fr">Je reste <b>parce qu'</b>il pleut.</td></tr>
+      <tr><td>分词从句</td><td>分词短语</td><td class="fr"><b>Ayant fini</b>, il est parti.</td></tr>
+    </table>
+    <div class="tip"><b>写作建议：</b>B1 以上作文里，至少出现一次关系从句 + 一次原因/让步从句，句式分才能拉开。</div>
+  </article>
+
+  <article class="lesson" id="s-rel">
+    <h3>4.7 关系从句 <span class="fr">Les relatives</span><span class="lv">A2–B1</span></h3>
+    <p class="quick">关系代词的选择看它在从句里"当什么成分"，不看先行词是人还是物。</p>
+    <table>
+      <tr><th>关系代词</th><th>从句中的功能</th><th>例</th></tr>
+      <tr><td class="fr">qui</td><td>主语</td><td class="fr">L'homme <b>qui</b> parle est mon oncle.</td></tr>
+      <tr><td class="fr">que</td><td>直接宾语</td><td class="fr">Le livre <b>que</b> je lis est passionnant.</td></tr>
+      <tr><td class="fr">où</td><td>地点 / 时间</td><td class="fr">La ville <b>où</b> j'habite / Le jour <b>où</b> il est né</td></tr>
+      <tr><td class="fr">dont</td><td>= de + 先行词</td><td class="fr">Le sujet <b>dont</b> nous parlons.（parler de）</td></tr>
+      <tr><td class="fr">lequel / laquelle / lesquels</td><td>介词后（物）</td><td class="fr">La table <b>sur laquelle</b> il écrit.</td></tr>
+      <tr><td class="fr">ce qui / ce que / ce dont</td><td>指代整句或未知事物</td><td class="fr">Ce <b>qui</b> me plaît, c'est la musique.</td></tr>
+    </table>
+    <div class="warn"><b>易错：</b>① <span class="fr-inline">que</span> 后面的主语不能省，且 <span class="fr-inline">que</span> 遇元音要省音（<span class="fr-inline">l'homme qu'il aime</span>）；② <span class="fr-inline">dont</span> 不能和 <span class="fr-inline">de</span> 重复（不说 "dont je parle de"）；③ <span class="fr-inline">où</span> 只能指地点和时间，不能指人。</div>
+  </article>
+
+  <article class="lesson" id="s-noun">
+    <h3>4.8 名词性从句 <span class="fr">Les complétives</span><span class="lv">B1</span></h3>
+    <p class="quick">用 <span class="fr-inline">que</span> 或 <span class="fr-inline">si</span> 把一整句当名词用，充当主语或宾语。</p>
+    <div class="ex">
+      <div>Je pense qu'il a raison.<span class="zh">我认为他是对的。（直陈）</span></div>
+      <div>Je ne pense pas qu'il <b>ait</b> raison.<span class="zh">我不认为他对。（否定 → 虚拟式）</span></div>
+      <div>Il est important que nous <b>soyons</b> prêts.<span class="zh">我们必须准备好。（主语从句 → 虚拟式）</span></div>
+      <div>Je me demande s'il viendra.<span class="zh">我在想他会不会来。（si = 是否）</span></div>
+    </div>
+  </article>
+
+  <article class="lesson" id="s-adv">
+    <h3>4.9 状语从句 <span class="fr">Les circonstancielles</span><span class="lv">B1</span></h3>
+    <table>
+      <tr><th>关系</th><th>连词</th><th>语气</th><th>例</th></tr>
+      <tr><td>时间</td><td class="fr">quand, lorsque, dès que, pendant que, avant que</td><td>直陈（avant que 用虚拟）</td><td class="fr">Quand il arrive, on mange.</td></tr>
+      <tr><td>原因</td><td class="fr">parce que, puisque, comme</td><td>直陈</td><td class="fr">Comme il pleut, je reste.</td></tr>
+      <tr><td>目的</td><td class="fr">pour que, afin que</td><td><b>虚拟</b></td><td class="fr">Je parle lentement pour qu'il comprenne.</td></tr>
+      <tr><td>结果</td><td class="fr">si bien que, tellement… que</td><td>直陈</td><td class="fr">Il parlait si vite que personne ne comprenait.</td></tr>
+      <tr><td>让步</td><td class="fr">bien que, quoique, même si, malgré（+名词）</td><td>虚拟（même si 直陈）</td><td class="fr">Bien qu'il soit jeune, il est compétent.</td></tr>
+      <tr><td>方式</td><td class="fr">comme, comme si</td><td>直陈 / 未完成过去</td><td class="fr">Il agit comme s'il était le chef.</td></tr>
+      <tr><td>比较</td><td class="fr">que（plus… que）, comme</td><td>直陈</td><td class="fr">Elle court plus vite que moi.</td></tr>
+    </table>
+  </article>
+
+  <article class="lesson" id="s-cond">
+    <h3>4.10 条件从句 <span class="fr">Les hypothétiques</span><span class="lv">A2–B2</span></h3>
+    <p class="quick">si 三式是法语最常考的结构，背下这张表基本不会错。</p>
+    <table>
+      <tr><th>类型</th><th>si 从句</th><th>主句</th><th>例</th></tr>
+      <tr><td>第一式（可能）</td><td>现在时</td><td>现在时 / 简单将来时 / 命令式</td><td class="fr">Si tu viens, nous <b>mangerons</b> ensemble.</td></tr>
+      <tr><td>第二式（虚拟）</td><td>未完成过去时</td><td>条件式现在时</td><td class="fr">Si j'étais toi, je <b>partirais</b>.</td></tr>
+      <tr><td>第三式（未实现）</td><td>愈过去时</td><td>条件式过去时</td><td class="fr">Si tu m'avais dit, je <b>serais venu</b>.</td></tr>
+    </table>
+    <ul>
+      <li><b>si 从句里永远不用将来时和条件式</b>：不能说 "si j'aurai" 或 "si j'aurais"。</li>
+      <li><b>例外：</b>si + 未完成过去时可表示委婉建议 —— <span class="fr-inline">Si on allait au cinéma ?</span>（我们去看电影吧？）</li>
+      <li><b>区别 si（如果）与 si（是否）：</b>后者引导间接疑问，用 <span class="fr-inline">si</span> + 直陈，如 <span class="fr-inline">Je ne sais pas si elle vient</span>。</li>
+    </ul>
+  </article>
+
+  <article class="lesson" id="s-part">
+    <h3>4.11 分词从句 <span class="fr">Les propositions participiales</span><span class="lv">B2</span></h3>
+    <p class="quick">书面语里用分词短语替代状语从句，主语必须和主句一致。</p>
+    <div class="ex">
+      <div>Arrivé à Paris, il a appelé sa mère.<span class="zh">到了巴黎，他给母亲打了电话。（= Quand il est arrivé）</span></div>
+      <div>Ne sachant pas quoi dire, elle s'est tue.<span class="zh">不知道该说什么，她沉默了。</span></div>
+      <div>Ayant terminé son travail, il est sorti.<span class="zh">做完工作后，他出门了。</span></div>
+    </div>
+    <div class="warn"><b>易错：</b>分词的主语如果和主句不一致就会造成"悬垂分词"，考试写作里算语法错误（<span class="fr-inline">En arrivant à Paris, la tour Eiffel était belle</span> ✗）。</div>
+  </article>
+
+  <article class="lesson" id="s-disc">
+    <h3>4.12 间接引语 <span class="fr">Le discours indirect</span><span class="lv">B1</span></h3>
+    <p class="quick">转述别人的话时，如果引述动词是过去时，<b>从句时态要整体后退一步</b>。</p>
+    <table>
+      <tr><th>直接引语</th><th>间接引语（引述动词为过去时）</th></tr>
+      <tr><td class="fr">« Je suis fatigué. »</td><td class="fr">Il a dit qu'il <b>était</b> fatigué.</td></tr>
+      <tr><td class="fr">« J'ai fini. »</td><td class="fr">Il a dit qu'il <b>avait fini</b>.</td></tr>
+      <tr><td class="fr">« Je partirai. »</td><td class="fr">Il a dit qu'il <b>partirait</b>.</td></tr>
+      <tr><td class="fr">« Viens ! »</td><td class="fr">Il m'a dit <b>de venir</b>.</td></tr>
+      <tr><td class="fr">« Ne pars pas. »</td><td class="fr">Il m'a dit <b>de ne pas partir</b>.</td></tr>
+    </table>
+    <h4>时间与地点词同步后退</h4>
+    <table>
+      <tr><th>直接</th><th>间接</th><th>直接</th><th>间接</th></tr>
+      <tr><td class="fr">aujourd'hui</td><td class="fr">ce jour-là</td><td class="fr">demain</td><td class="fr">le lendemain</td></tr>
+      <tr><td class="fr">hier</td><td class="fr">la veille</td><td class="fr">maintenant</td><td class="fr">à ce moment-là</td></tr>
+      <tr><td class="fr">ici</td><td class="fr">là</td><td class="fr">la semaine prochaine</td><td class="fr">la semaine suivante</td></tr>
+    </table>
+  </article>
+
+  <article class="lesson" id="s-indq">
+    <h3>4.13 间接疑问 <span class="fr">L'interrogation indirecte</span><span class="lv">B1</span></h3>
+    <p class="quick">把问句塞进另一个句子：没有疑问号、没有倒装，语序回到"主语 + 动词"。</p>
+    <table>
+      <tr><th>直接问句</th><th>间接问句</th></tr>
+      <tr><td class="fr">Est-ce qu'il vient ?</td><td class="fr">Je me demande <b>s'il vient</b>.</td></tr>
+      <tr><td class="fr">Où habites-tu ?</td><td class="fr">Dis-moi <b>où tu habites</b>.</td></tr>
+      <tr><td class="fr">Qu'est-ce que tu veux ?</td><td class="fr">Je ne sais pas <b>ce que tu veux</b>.</td></tr>
+      <tr><td class="fr">Qui a appelé ?</td><td class="fr">Je demande <b>qui a appelé</b>.</td></tr>
+      <tr><td class="fr">Pourquoi pars-tu ?</td><td class="fr">Explique-moi <b>pourquoi tu pars</b>.</td></tr>
+    </table>
+    <div class="warn"><b>易错：</b>间接疑问里<strong>不能倒装</strong>（不说 "je me demande où vas-tu"），也不用 <span class="fr-inline">est-ce que</span>。</div>
+  </article>
+</section>
+
+<section>
+  <h2 class="sec" id="conj"><span class="n">五</span>变位库 Conjugation</h2>
+  <p class="seclead">法语动词分三组，但真正要背的是第三组里的不规则动词。先掌握三个"模型动词"，再用模型推其余 135 个。</p>
+
+  <article class="lesson" id="c-rules">
+    <h3>5.1 三组变位与助动词 <span class="fr">Les trois groupes</span><span class="lv">A1</span></h3>
+    <table>
+      <tr><th>组</th><th>特征</th><th>代表</th><th>占比</th></tr>
+      <tr><td>第一组</td><td>不定式以 -er 结尾（aller 除外）</td><td class="fr">parler, aimer, travailler</td><td>约 90%</td></tr>
+      <tr><td>第二组</td><td>-ir 结尾，现在时复数带 -iss-</td><td class="fr">finir, choisir, réussir</td><td>约 3%</td></tr>
+      <tr><td>第三组</td><td>其余 -ir / -re / -oir，多不规则</td><td class="fr">prendre, venir, pouvoir</td><td>高频但需硬记</td></tr>
+    </table>
+    <h4>助动词选择</h4>
+    <ul>
+      <li><b>avoir：</b>绝大多数动词，包括所有及物动词。</li>
+      <li><b>être：</b>位移动词与状态变化（aller, venir, partir, arriver, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, devenir, revenir, rentrer, retourner）+ 全部代动词。<b>用 être 时过去分词要跟主语配合。</b></li>
+      <li>有些动词两可，意义不同：<span class="fr-inline">J'ai passé un examen</span>（参加考试）/ <span class="fr-inline">Je suis passé chez toi</span>（路过你家）。</li>
+    </ul>
+    <div class="tip"><b>记忆法：</b>把 être 组当成"一个人一生的移动轨迹"——出生、来去、上下、进出、留下、去世。凡是在这条线上动的，都用 être。</div>
+  </article>
+
+  <article class="lesson" id="c-model">
+    <h3>5.2 典型变位全表 <span class="fr">Les modèles</span><span class="lv">A1–B1</span></h3>
+    <p class="quick">parler 代表 90% 的动词；finir 代表第二组；vendre 代表规则 -re。背这三个，再加 12 个高频不规则，动词部分就稳住了。</p>
+    <h4>parler（第一组）：六个时态一屏对照</h4>
+    <table>
+      <tr><th>人称</th><th>现在时</th><th>未完成过去</th><th>简单将来</th><th>条件式</th><th>虚拟式</th><th>复合过去</th></tr>
+      <tr><td>je</td><td class="fr">parle</td><td class="fr">parlais</td><td class="fr">parlerai</td><td class="fr">parlerais</td><td class="fr">parle</td><td class="fr">ai parlé</td></tr>
+      <tr><td>tu</td><td class="fr">parles</td><td class="fr">parlais</td><td class="fr">parleras</td><td class="fr">parlerais</td><td class="fr">parles</td><td class="fr">as parlé</td></tr>
+      <tr><td>il</td><td class="fr">parle</td><td class="fr">parlait</td><td class="fr">parlera</td><td class="fr">parlerait</td><td class="fr">parle</td><td class="fr">a parlé</td></tr>
+      <tr><td>nous</td><td class="fr">parlons</td><td class="fr">parlions</td><td class="fr">parlerons</td><td class="fr">parlerions</td><td class="fr">parlions</td><td class="fr">avons parlé</td></tr>
+      <tr><td>vous</td><td class="fr">parlez</td><td class="fr">parliez</td><td class="fr">parlerez</td><td class="fr">parleriez</td><td class="fr">parliez</td><td class="fr">avez parlé</td></tr>
+      <tr><td>ils</td><td class="fr">parlent</td><td class="fr">parlaient</td><td class="fr">parleront</td><td class="fr">parleraient</td><td class="fr">parlent</td><td class="fr">ont parlé</td></tr>
+    </table>
+    <h4>finir（第二组）：注意 -iss- 出现在复数</h4>
+    <table>
+      <tr><th>人称</th><th>现在时</th><th>未完成过去</th><th>简单将来</th><th>虚拟式</th><th>复合过去</th></tr>
+      <tr><td>je</td><td class="fr">finis</td><td class="fr">finissais</td><td class="fr">finirai</td><td class="fr">finisse</td><td class="fr">ai fini</td></tr>
+      <tr><td>tu</td><td class="fr">finis</td><td class="fr">finissais</td><td class="fr">finiras</td><td class="fr">finisses</td><td class="fr">as fini</td></tr>
+      <tr><td>il</td><td class="fr">finit</td><td class="fr">finissait</td><td class="fr">finira</td><td class="fr">finisse</td><td class="fr">a fini</td></tr>
+      <tr><td>nous</td><td class="fr">finissons</td><td class="fr">finissions</td><td class="fr">finirons</td><td class="fr">finissions</td><td class="fr">avons fini</td></tr>
+      <tr><td>vous</td><td class="fr">finissez</td><td class="fr">finissiez</td><td class="fr">finirez</td><td class="fr">finissiez</td><td class="fr">avez fini</td></tr>
+      <tr><td>ils</td><td class="fr">finissent</td><td class="fr">finissaient</td><td class="fr">finiront</td><td class="fr">finissent</td><td class="fr">ont fini</td></tr>
+    </table>
+    <h4>十二个高频不规则动词：现在时 + 复合过去</h4>
+    <table>
+      <tr><th>动词</th><th>je</th><th>tu</th><th>il</th><th>nous</th><th>vous</th><th>ils</th><th>复合过去（je）</th></tr>
+      <tr><td class="fr">être</td><td class="fr">suis</td><td class="fr">es</td><td class="fr">est</td><td class="fr">sommes</td><td class="fr">êtes</td><td class="fr">sont</td><td class="fr">ai été</td></tr>
+      <tr><td class="fr">avoir</td><td class="fr">ai</td><td class="fr">as</td><td class="fr">a</td><td class="fr">avons</td><td class="fr">avez</td><td class="fr">ont</td><td class="fr">ai eu</td></tr>
+      <tr><td class="fr">aller</td><td class="fr">vais</td><td class="fr">vas</td><td class="fr">va</td><td class="fr">allons</td><td class="fr">allez</td><td class="fr">vont</td><td class="fr">suis allé</td></tr>
+      <tr><td class="fr">faire</td><td class="fr">fais</td><td class="fr">fais</td><td class="fr">fait</td><td class="fr">faisons</td><td class="fr">faites</td><td class="fr">font</td><td class="fr">ai fait</td></tr>
+      <tr><td class="fr">prendre</td><td class="fr">prends</td><td class="fr">prends</td><td class="fr">prend</td><td class="fr">prenons</td><td class="fr">prenez</td><td class="fr">prennent</td><td class="fr">ai pris</td></tr>
+      <tr><td class="fr">venir</td><td class="fr">viens</td><td class="fr">viens</td><td class="fr">vient</td><td class="fr">venons</td><td class="fr">venez</td><td class="fr">viennent</td><td class="fr">suis venu</td></tr>
+      <tr><td class="fr">pouvoir</td><td class="fr">peux</td><td class="fr">peux</td><td class="fr">peut</td><td class="fr">pouvons</td><td class="fr">pouvez</td><td class="fr">peuvent</td><td class="fr">ai pu</td></tr>
+      <tr><td class="fr">vouloir</td><td class="fr">veux</td><td class="fr">veux</td><td class="fr">veut</td><td class="fr">voulons</td><td class="fr">voulez</td><td class="fr">veulent</td><td class="fr">ai voulu</td></tr>
+      <tr><td class="fr">savoir</td><td class="fr">sais</td><td class="fr">sais</td><td class="fr">sait</td><td class="fr">savons</td><td class="fr">savez</td><td class="fr">savent</td><td class="fr">ai su</td></tr>
+      <tr><td class="fr">voir</td><td class="fr">vois</td><td class="fr">vois</td><td class="fr">voit</td><td class="fr">voyons</td><td class="fr">voyez</td><td class="fr">voient</td><td class="fr">ai vu</td></tr>
+      <tr><td class="fr">mettre</td><td class="fr">mets</td><td class="fr">mets</td><td class="fr">met</td><td class="fr">mettons</td><td class="fr">mettez</td><td class="fr">mettent</td><td class="fr">ai mis</td></tr>
+      <tr><td class="fr">connaître</td><td class="fr">connais</td><td class="fr">connais</td><td class="fr">connaît</td><td class="fr">connaissons</td><td class="fr">connaissez</td><td class="fr">connaissent</td><td class="fr">ai connu</td></tr>
+    </table>
+    <div class="warn"><b>三个易错的过去分词：</b><span class="fr-inline">être → été</span>（注意是 é-t-é，别写成 "etté"）、<span class="fr-inline">devoir → dû</span>（阳性单数带 ^，阴性 <span class="fr-inline">due</span> 不带）、<span class="fr-inline">croire → cru</span>（不是 "cruit"）。</div>
+  </article>
+
+  <article class="lesson" id="c-list">
+    <h3>5.3 138 个常用动词 <span class="fr">Répertoire des verbes</span><span class="lv">A1–B2</span></h3>
+    <p class="quick">下表给出每个动词的<b>中文、过去分词、助动词</b>。变位时按上一节的三个模型推：-er 类套 parler，规则 -ir 套 finir，其余按模型表或词干类推。</p>
+    <table class="vtable">
+      <tr><th>动词</th><th>中文</th><th>过去分词</th><th>助动词</th></tr>
+      <tr><td class="fr">être</td><td>是</td><td class="fr">été</td><td>avoir</td></tr>
+      <tr><td class="fr">avoir</td><td>有</td><td class="fr">eu</td><td>avoir</td></tr>
+      <tr><td class="fr">aller</td><td>去</td><td class="fr">allé</td><td>être</td></tr>
+      <tr><td class="fr">faire</td><td>做</td><td class="fr">fait</td><td>avoir</td></tr>
+      <tr><td class="fr">pouvoir</td><td>能 · 可以</td><td class="fr">pu</td><td>avoir</td></tr>
+      <tr><td class="fr">vouloir</td><td>想要</td><td class="fr">voulu</td><td>avoir</td></tr>
+      <tr><td class="fr">devoir</td><td>必须 · 应该</td><td class="fr">dû</td><td>avoir</td></tr>
+      <tr><td class="fr">savoir</td><td>知道 · 会</td><td class="fr">su</td><td>avoir</td></tr>
+      <tr><td class="fr">venir</td><td>来</td><td class="fr">venu</td><td>être</td></tr>
+      <tr><td class="fr">partir</td><td>出发 · 离开</td><td class="fr">parti</td><td>être</td></tr>
+      <tr><td class="fr">sortir</td><td>出去</td><td class="fr">sorti</td><td>être</td></tr>
+      <tr><td class="fr">prendre</td><td>拿 · 乘坐</td><td class="fr">pris</td><td>avoir</td></tr>
+      <tr><td class="fr">voir</td><td>看见</td><td class="fr">vu</td><td>avoir</td></tr>
+      <tr><td class="fr">dire</td><td>说</td><td class="fr">dit</td><td>avoir</td></tr>
+      <tr><td class="fr">mettre</td><td>放置</td><td class="fr">mis</td><td>avoir</td></tr>
+      <tr><td class="fr">connaître</td><td>认识</td><td class="fr">connu</td><td>avoir</td></tr>
+      <tr><td class="fr">croire</td><td>相信</td><td class="fr">cru</td><td>avoir</td></tr>
+      <tr><td class="fr">lire</td><td>读</td><td class="fr">lu</td><td>avoir</td></tr>
+      <tr><td class="fr">écrire</td><td>写</td><td class="fr">écrit</td><td>avoir</td></tr>
+      <tr><td class="fr">tenir</td><td>握住 · 保持</td><td class="fr">tenu</td><td>avoir</td></tr>
+      <tr><td class="fr">parler</td><td>说 · 讲</td><td class="fr">parlé</td><td>avoir</td></tr>
+      <tr><td class="fr">donner</td><td>给</td><td class="fr">donné</td><td>avoir</td></tr>
+      <tr><td class="fr">aimer</td><td>爱 · 喜欢</td><td class="fr">aimé</td><td>avoir</td></tr>
+      <tr><td class="fr">passer</td><td>经过 · 度过</td><td class="fr">passé</td><td>avoir（"路过"用 être）</td></tr>
+      <tr><td class="fr">demander</td><td>请求 · 问</td><td class="fr">demandé</td><td>avoir</td></tr>
+      <tr><td class="fr">sembler</td><td>似乎</td><td class="fr">semblé</td><td>avoir</td></tr>
+      <tr><td class="fr">laisser</td><td>留下 · 任由</td><td class="fr">laissé</td><td>avoir</td></tr>
+      <tr><td class="fr">rester</td><td>停留</td><td class="fr">resté</td><td>être</td></tr>
+      <tr><td class="fr">penser</td><td>想 · 认为</td><td class="fr">pensé</td><td>avoir</td></tr>
+      <tr><td class="fr">entendre</td><td>听见</td><td class="fr">entendu</td><td>avoir</td></tr>
+      <tr><td class="fr">regarder</td><td>看</td><td class="fr">regardé</td><td>avoir</td></tr>
+      <tr><td class="fr">répondre</td><td>回答</td><td class="fr">répondu</td><td>avoir</td></tr>
+      <tr><td class="fr">rendre</td><td>归还 · 使变得</td><td class="fr">rendu</td><td>avoir</td></tr>
+      <tr><td class="fr">paraître</td><td>出现 · 似乎</td><td class="fr">paru</td><td>avoir</td></tr>
+      <tr><td class="fr">arriver</td><td>到达</td><td class="fr">arrivé</td><td>être</td></tr>
+      <tr><td class="fr">sentir</td><td>感觉 · 闻</td><td class="fr">senti</td><td>avoir</td></tr>
+      <tr><td class="fr">attendre</td><td>等待</td><td class="fr">attendu</td><td>avoir</td></tr>
+      <tr><td class="fr">vivre</td><td>生活</td><td class="fr">vécu</td><td>avoir</td></tr>
+      <tr><td class="fr">chercher</td><td>寻找</td><td class="fr">cherché</td><td>avoir</td></tr>
+      <tr><td class="fr">comprendre</td><td>理解</td><td class="fr">compris</td><td>avoir</td></tr>
+      <tr><td class="fr">porter</td><td>携带 · 穿</td><td class="fr">porté</td><td>avoir</td></tr>
+      <tr><td class="fr">devenir</td><td>变成</td><td class="fr">devenu</td><td>être</td></tr>
+      <tr><td class="fr">entrer</td><td>进入</td><td class="fr">entré</td><td>être</td></tr>
+      <tr><td class="fr">retenir</td><td>记住 · 保留</td><td class="fr">retenu</td><td>avoir</td></tr>
+      <tr><td class="fr">appeler</td><td>叫 · 打电话</td><td class="fr">appelé</td><td>avoir</td></tr>
+      <tr><td class="fr">tomber</td><td>掉落</td><td class="fr">tombé</td><td>être</td></tr>
+      <tr><td class="fr">commencer</td><td>开始</td><td class="fr">commencé</td><td>avoir</td></tr>
+      <tr><td class="fr">montrer</td><td>展示</td><td class="fr">montré</td><td>avoir</td></tr>
+      <tr><td class="fr">arrêter</td><td>停止</td><td class="fr">arrêté</td><td>avoir</td></tr>
+      <tr><td class="fr">jeter</td><td>扔</td><td class="fr">jeté</td><td>avoir</td></tr>
+      <tr><td class="fr">suivre</td><td>跟随</td><td class="fr">suivi</td><td>avoir</td></tr>
+      <tr><td class="fr">monter</td><td>上升 · 登上</td><td class="fr">monté</td><td>être</td></tr>
+      <tr><td class="fr">lever</td><td>举起 · 起床</td><td class="fr">levé</td><td>avoir</td></tr>
+      <tr><td class="fr">écouter</td><td>听</td><td class="fr">écouté</td><td>avoir</td></tr>
+      <tr><td class="fr">continuer</td><td>继续</td><td class="fr">continué</td><td>avoir</td></tr>
+      <tr><td class="fr">sourire</td><td>微笑</td><td class="fr">souri</td><td>avoir</td></tr>
+      <tr><td class="fr">raconter</td><td>讲述</td><td class="fr">raconté</td><td>avoir</td></tr>
+      <tr><td class="fr">trouver</td><td>找到</td><td class="fr">trouvé</td><td>avoir</td></tr>
+      <tr><td class="fr">permettre</td><td>允许</td><td class="fr">permis</td><td>avoir</td></tr>
+      <tr><td class="fr">travailler</td><td>工作</td><td class="fr">travaillé</td><td>avoir</td></tr>
+      <tr><td class="fr">jouer</td><td>玩 · 演奏</td><td class="fr">joué</td><td>avoir</td></tr>
+      <tr><td class="fr">rappeler</td><td>提醒 · 回想</td><td class="fr">rappelé</td><td>avoir</td></tr>
+      <tr><td class="fr">oublier</td><td>忘记</td><td class="fr">oublié</td><td>avoir</td></tr>
+      <tr><td class="fr">recevoir</td><td>收到</td><td class="fr">reçu</td><td>avoir</td></tr>
+      <tr><td class="fr">changer</td><td>改变</td><td class="fr">changé</td><td>avoir</td></tr>
+      <tr><td class="fr">perdre</td><td>失去</td><td class="fr">perdu</td><td>avoir</td></tr>
+      <tr><td class="fr">expliquer</td><td>解释</td><td class="fr">expliqué</td><td>avoir</td></tr>
+      <tr><td class="fr">agir</td><td>行动</td><td class="fr">agi</td><td>avoir</td></tr>
+      <tr><td class="fr">essayer</td><td>尝试</td><td class="fr">essayé</td><td>avoir</td></tr>
+      <tr><td class="fr">espérer</td><td>希望</td><td class="fr">espéré</td><td>avoir</td></tr>
+      <tr><td class="fr">créer</td><td>创造</td><td class="fr">créé</td><td>avoir</td></tr>
+      <tr><td class="fr">payer</td><td>支付</td><td class="fr">payé</td><td>avoir</td></tr>
+      <tr><td class="fr">apporter</td><td>带来（物）</td><td class="fr">apporté</td><td>avoir</td></tr>
+      <tr><td class="fr">ajouter</td><td>添加</td><td class="fr">ajouté</td><td>avoir</td></tr>
+      <tr><td class="fr">pleurer</td><td>哭</td><td class="fr">pleuré</td><td>avoir</td></tr>
+      <tr><td class="fr">dormir</td><td>睡觉</td><td class="fr">dormi</td><td>avoir</td></tr>
+      <tr><td class="fr">utiliser</td><td>使用</td><td class="fr">utilisé</td><td>avoir</td></tr>
+      <tr><td class="fr">préparer</td><td>准备</td><td class="fr">préparé</td><td>avoir</td></tr>
+      <tr><td class="fr">décider</td><td>决定</td><td class="fr">décidé</td><td>avoir</td></tr>
+      <tr><td class="fr">proposer</td><td>提议</td><td class="fr">proposé</td><td>avoir</td></tr>
+      <tr><td class="fr">réussir</td><td>成功</td><td class="fr">réussi</td><td>avoir</td></tr>
+      <tr><td class="fr">apprendre</td><td>学习</td><td class="fr">appris</td><td>avoir</td></tr>
+      <tr><td class="fr">envoyer</td><td>发送</td><td class="fr">envoyé</td><td>avoir</td></tr>
+      <tr><td class="fr">rencontrer</td><td>遇见</td><td class="fr">rencontré</td><td>avoir</td></tr>
+      <tr><td class="fr">vendre</td><td>卖</td><td class="fr">vendu</td><td>avoir</td></tr>
+      <tr><td class="fr">amener</td><td>带来（人）</td><td class="fr">amené</td><td>avoir</td></tr>
+      <tr><td class="fr">construire</td><td>建造</td><td class="fr">construit</td><td>avoir</td></tr>
+      <tr><td class="fr">gagner</td><td>赢 · 赚</td><td class="fr">gagné</td><td>avoir</td></tr>
+      <tr><td class="fr">acheter</td><td>买</td><td class="fr">acheté</td><td>avoir</td></tr>
+      <tr><td class="fr">exister</td><td>存在</td><td class="fr">existé</td><td>avoir</td></tr>
+      <tr><td class="fr">accepter</td><td>接受</td><td class="fr">accepté</td><td>avoir</td></tr>
+      <tr><td class="fr">fermer</td><td>关闭</td><td class="fr">fermé</td><td>avoir</td></tr>
+      <tr><td class="fr">ouvrir</td><td>打开</td><td class="fr">ouvert</td><td>avoir</td></tr>
+      <tr><td class="fr">finir</td><td>完成</td><td class="fr">fini</td><td>avoir</td></tr>
+      <tr><td class="fr">offrir</td><td>赠送</td><td class="fr">offert</td><td>avoir</td></tr>
+      <tr><td class="fr">choisir</td><td>选择</td><td class="fr">choisi</td><td>avoir</td></tr>
+      <tr><td class="fr">excuser</td><td>原谅</td><td class="fr">excusé</td><td>avoir</td></tr>
+      <tr><td class="fr">couper</td><td>切 · 剪</td><td class="fr">coupé</td><td>avoir</td></tr>
+      <tr><td class="fr">cacher</td><td>藏</td><td class="fr">caché</td><td>avoir</td></tr>
+      <tr><td class="fr">aider</td><td>帮助</td><td class="fr">aidé</td><td>avoir</td></tr>
+      <tr><td class="fr">servir</td><td>服务 · 上菜</td><td class="fr">servi</td><td>avoir</td></tr>
+      <tr><td class="fr">intéresser</td><td>使感兴趣</td><td class="fr">intéressé</td><td>avoir</td></tr>
+      <tr><td class="fr">rire</td><td>笑</td><td class="fr">ri</td><td>avoir</td></tr>
+      <tr><td class="fr">remercier</td><td>感谢</td><td class="fr">remercié</td><td>avoir</td></tr>
+      <tr><td class="fr">manger</td><td>吃</td><td class="fr">mangé</td><td>avoir</td></tr>
+      <tr><td class="fr">boire</td><td>喝</td><td class="fr">bu</td><td>avoir</td></tr>
+      <tr><td class="fr">chanter</td><td>唱歌</td><td class="fr">chanté</td><td>avoir</td></tr>
+      <tr><td class="fr">danser</td><td>跳舞</td><td class="fr">dansé</td><td>avoir</td></tr>
+      <tr><td class="fr">nager</td><td>游泳</td><td class="fr">nagé</td><td>avoir</td></tr>
+      <tr><td class="fr">voyager</td><td>旅行</td><td class="fr">voyagé</td><td>avoir</td></tr>
+      <tr><td class="fr">voler</td><td>飞 · 偷</td><td class="fr">volé</td><td>avoir</td></tr>
+      <tr><td class="fr">marcher</td><td>走 · 步行</td><td class="fr">marché</td><td>avoir</td></tr>
+      <tr><td class="fr">courir</td><td>跑</td><td class="fr">couru</td><td>avoir</td></tr>
+      <tr><td class="fr">sauter</td><td>跳</td><td class="fr">sauté</td><td>avoir</td></tr>
+      <tr><td class="fr">glisser</td><td>滑</td><td class="fr">glissé</td><td>avoir</td></tr>
+      <tr><td class="fr">crier</td><td>喊叫</td><td class="fr">crié</td><td>avoir</td></tr>
+      <tr><td class="fr">chuchoter</td><td>低语</td><td class="fr">chuchoté</td><td>avoir</td></tr>
+      <tr><td class="fr">rêver</td><td>梦想</td><td class="fr">rêvé</td><td>avoir</td></tr>
+      <tr><td class="fr">briller</td><td>闪耀</td><td class="fr">brillé</td><td>avoir</td></tr>
+      <tr><td class="fr">brûler</td><td>燃烧</td><td class="fr">brûlé</td><td>avoir</td></tr>
+      <tr><td class="fr">sauver</td><td>拯救</td><td class="fr">sauvé</td><td>avoir</td></tr>
+      <tr><td class="fr">tuer</td><td>杀死</td><td class="fr">tué</td><td>avoir</td></tr>
+      <tr><td class="fr">mourir</td><td>死亡</td><td class="fr">mort</td><td>être</td></tr>
+      <tr><td class="fr">naître</td><td>出生</td><td class="fr">né</td><td>être</td></tr>
+      <tr><td class="fr">grandir</td><td>长大</td><td class="fr">grandi</td><td>avoir</td></tr>
+      <tr><td class="fr">vieillir</td><td>变老</td><td class="fr">vieilli</td><td>avoir</td></tr>
+      <tr><td class="fr">guérir</td><td>治愈</td><td class="fr">guéri</td><td>avoir</td></tr>
+      <tr><td class="fr">blesser</td><td>伤害</td><td class="fr">blessé</td><td>avoir</td></tr>
+      <tr><td class="fr">protéger</td><td>保护</td><td class="fr">protégé</td><td>avoir</td></tr>
+      <tr><td class="fr">attaquer</td><td>攻击</td><td class="fr">attaqué</td><td>avoir</td></tr>
+      <tr><td class="fr">défendre</td><td>防守 · 辩护</td><td class="fr">défendu</td><td>avoir</td></tr>
+      <tr><td class="fr">inviter</td><td>邀请</td><td class="fr">invité</td><td>avoir</td></tr>
+      <tr><td class="fr">refuser</td><td>拒绝</td><td class="fr">refusé</td><td>avoir</td></tr>
+      <tr><td class="fr">promettre</td><td>承诺</td><td class="fr">promis</td><td>avoir</td></tr>
+      <tr><td class="fr">mentir</td><td>撒谎</td><td class="fr">menti</td><td>avoir</td></tr>
+      <tr><td class="fr">avouer</td><td>承认</td><td class="fr">avoué</td><td>avoir</td></tr>
+      <tr><td class="fr">pardonner</td><td>宽恕</td><td class="fr">pardonné</td><td>avoir</td></tr>
+      <tr><td class="fr">imaginer</td><td>想象</td><td class="fr">imaginé</td><td>avoir</td></tr>
+    </table>
+    <p class="note">高频代动词另记：<span class="fr-inline">s'appeler</span>（叫）、<span class="fr-inline">se lever</span>（起床）、<span class="fr-inline">se souvenir de</span>（记得）、<span class="fr-inline">s'asseoir</span>（坐）、<span class="fr-inline">s'en aller</span>（离开）、<span class="fr-inline">se dépêcher</span>（赶快）。</p>
+  </article>
+</section>
+
+<section>
+  <h2 class="sec" id="quiz"><span class="n">六</span>自测 30 题</h2>
+  <p class="seclead">全部来自上面的规则。先自己写，再点开核对。错的那一题，回到对应小节重读。</p>
+
+  <article class="lesson">
+    <h3>时态与配合（1–10）</h3>
+    <details class="q"><summary><span class="idx">01</span>Hier, je ___ (aller) au cinéma avec Paul.</summary><div class="ans">suis allé —— aller 用 être 作助动词，复合过去时。</div></details>
+    <details class="q"><summary><span class="idx">02</span>Quand j'étais petit, je ___ (jouer) souvent au foot.</summary><div class="ans">jouais —— 过去的重复习惯用未完成过去时。</div></details>
+    <details class="q"><summary><span class="idx">03</span>Il pleuvait et les rues ___ (être) vides.</summary><div class="ans">étaient —— 描写背景，未完成过去时。</div></details>
+    <details class="q"><summary><span class="idx">04</span>Les fleurs que j'___ (acheter) sont déjà fanées.</summary><div class="ans">ai achetées —— 直接宾语 que 前置，过去分词配合（阴性复数）。</div></details>
+    <details class="q"><summary><span class="idx">05</span>Elle s'est ___ (laver) les mains.</summary><div class="ans">lavé —— 直接宾语是 les mains，自反代词为间接，不配合。</div></details>
+    <details class="q"><summary><span class="idx">06</span>Quand tu ___ (finir), appelle-moi.</summary><div class="ans">auras fini —— 先将来时，表示"将来某时之前完成"。</div></details>
+    <details class="q"><summary><span class="idx">07</span>L'année prochaine, nous ___ (partir) au Canada.</summary><div class="ans">partirons —— 简单将来时。</div></details>
+    <details class="q"><summary><span class="idx">08</span>Il m'a raconté qu'il ___ (voir) ce film deux fois.</summary><div class="ans">avait vu —— 过去的过去，愈过去时。</div></details>
+    <details class="q"><summary><span class="idx">09</span>Je ___ (venir) de terminer, je peux t'aider.</summary><div class="ans">viens —— venir de + 不定式，最近过去时。</div></details>
+    <details class="q"><summary><span class="idx">10</span>Nous ___ (se lever) à six heures chaque matin.</summary><div class="ans">nous levons —— 代动词现在时；"每天"用现在时。</div></details>
+  </article>
+
+  <article class="lesson">
+    <h3>语式与从句（11–20）</h3>
+    <details class="q"><summary><span class="idx">11</span>Il faut que tu ___ (partir) tout de suite.</summary><div class="ans">partes —— il faut que + 虚拟式。</div></details>
+    <details class="q"><summary><span class="idx">12</span>Bien qu'il ___ (être) fatigué, il continue.</summary><div class="ans">soit —— bien que + 虚拟式。</div></details>
+    <details class="q"><summary><span class="idx">13</span>Je ne crois pas qu'il ___ (savoir) la vérité.</summary><div class="ans">sache —— 否定主句后从句用虚拟式；savoir 的虚拟式不规则。</div></details>
+    <details class="q"><summary><span class="idx">14</span>Si j'avais le temps, je ___ (venir) avec toi.</summary><div class="ans">viendrais —— si + 未完成过去时，主句条件式现在时。</div></details>
+    <details class="q"><summary><span class="idx">15</span>Si tu m'avais prévenu, je ___ (pouvoir) t'aider.</summary><div class="ans">j'aurais pu —— si 三式，主句条件式过去时。</div></details>
+    <details class="q"><summary><span class="idx">16</span>C'est la ville ___ je suis né.</summary><div class="ans">où —— 关系代词指地点。</div></details>
+    <details class="q"><summary><span class="idx">17</span>Le livre ___ je t'ai parlé est passionnant.</summary><div class="ans">dont —— parler de → dont。</div></details>
+    <details class="q"><summary><span class="idx">18</span>Il m'a demandé ___ je voulais venir.</summary><div class="ans">si —— 间接疑问"是否"用 si。</div></details>
+    <details class="q"><summary><span class="idx">19</span>Je me demande où il ___ (habiter).</summary><div class="ans">habite —— 间接疑问不倒装。</div></details>
+    <details class="q"><summary><span class="idx">20</span>___ il est grand ! （他真高！）</summary><div class="ans">Qu' —— Que + 形容词构成感叹句，遇元音省音。</div></details>
+  </article>
+
+  <article class="lesson">
+    <h3>词法与位置（21–30）</h3>
+    <details class="q"><summary><span class="idx">21</span>J'ai ___ (25 ans).</summary><div class="ans">25 ans —— 年龄用 avoir，不用 être。</div></details>
+    <details class="q"><summary><span class="idx">22</span>J'habite ici ___ trois ans.</summary><div class="ans">depuis —— 从过去持续到现在，配现在时。</div></details>
+    <details class="q"><summary><span class="idx">23</span>Je vais ___ France cet été.</summary><div class="ans">en —— 阴性国名用 en。</div></details>
+    <details class="q"><summary><span class="idx">24</span>Il est ___ (un / 零冠词) médecin.</summary><div class="ans">零冠词：Il est médecin.（带形容词时才加 un）</div></details>
+    <details class="q"><summary><span class="idx">25</span>Donne-___ (le + moi) !</summary><div class="ans">le-moi —— 命令式肯定代词后置，用连字符。</div></details>
+    <details class="q"><summary><span class="idx">26</span>Il ___ (ne…jamais) fume.</summary><div class="ans">ne fume jamais —— ne 与 jamais 夹住动词。</div></details>
+    <details class="q"><summary><span class="idx">27</span>C'est ___ (quel) belle journée !</summary><div class="ans">Quelle —— quel 与阴性名词 journée 配合。</div></details>
+    <details class="q"><summary><span class="idx">28</span>En ___ (arriver) tôt, tu trouveras une place.</summary><div class="ans">arrivant —— 副动词表条件/方式。</div></details>
+    <details class="q"><summary><span class="idx">29</span>Il vaut mieux ___ (ne pas dire) la vérité.</summary><div class="ans">ne pas dire —— 不定式的否定，ne pas 连在一起放前面。</div></details>
+    <details class="q"><summary><span class="idx">30</span>Je préfère ___ (ce / celui) de gauche.</summary><div class="ans">celui —— 指示代词，代替前文提到的阳性单数名词。</div></details>
+  </article>
+</section>
+
+<section>
+  <h2 class="sec" id="errs"><span class="n">七</span>高频错误速查</h2>
+  <p class="seclead">下面是中文母语者最常犯的 18 个错，考试写作里每一个都会扣分。</p>
+  <article class="lesson">
+    <table>
+      <tr><th>错误</th><th>正确</th><th>原因</th></tr>
+      <tr><td>Je suis 25 ans.</td><td class="fr">J'ai 25 ans.</td><td>年龄用 avoir</td></tr>
+      <tr><td>Je travaille ici pendant 3 ans.</td><td class="fr">Je travaille ici depuis 3 ans.</td><td>持续到现在用 depuis</td></tr>
+      <tr><td>très meilleur</td><td class="fr">bien meilleur</td><td>最高级/比较级不能用 très 修饰</td></tr>
+      <tr><td>plus bon</td><td class="fr">meilleur</td><td>bon 的比较级不规则</td></tr>
+      <tr><td>beaucoup des gens</td><td class="fr">beaucoup de gens</td><td>数量副词后直接 de</td></tr>
+      <tr><td>Si j'aurais le temps…</td><td class="fr">Si j'avais le temps…</td><td>si 从句不用将来时/条件式</td></tr>
+      <tr><td>Je le lui ai donné（✔）/ Je lui le ai donné（✘）</td><td class="fr">Je le lui ai donné.</td><td>代词顺序 le 在 lui 前</td></tr>
+      <tr><td>Je demande à lui.</td><td class="fr">Je lui demande.</td><td>间接宾语用 lui，不用 à + 重读代词</td></tr>
+      <tr><td>Il m'a demandé de partir（✔）/ demandé moi（✘）</td><td class="fr">demander à qqn de faire</td><td>动词固定搭配</td></tr>
+      <tr><td>Je me souviens ça.</td><td class="fr">Je m'en souviens. / Je me souviens de ça.</td><td>se souvenir <b>de</b></td></tr>
+      <tr><td>Je suis allé en Canada.</td><td class="fr">Je suis allé au Canada.</td><td>阳性国名用 au</td></tr>
+      <tr><td>un grand homme（想表达"高个子"）</td><td class="fr">un homme grand</td><td>形容词位置改变含义</td></tr>
+      <tr><td>J'ai vu elle.</td><td class="fr">Je l'ai vue.</td><td>宾语代词在动词前</td></tr>
+      <tr><td>Il a parti.</td><td class="fr">Il est parti.</td><td>partir 用 être</td></tr>
+      <tr><td>Nous sommes allé.</td><td class="fr">Nous sommes allés.</td><td>être 助动词要配合主语</td></tr>
+      <tr><td>Je pense qu'il soit…</td><td class="fr">Je pense qu'il est…</td><td>肯定句 pense que + 直陈</td></tr>
+      <tr><td>quand j'aurai 20 ans（✘ 用于条件句）</td><td class="fr">quand j'aurai 20 ans（✔ 表将来时间）</td><td>quand + 将来时是合法的，只有 si 不行</td></tr>
+      <tr><td>Il est plus intelligent que moi（✔）/ que je（✘）</td><td class="fr">que moi</td><td>比较句后用重读代词</td></tr>
+    </table>
+    <div class="tip"><b>改稿方法：</b>写完一段法语，只查四件事——助动词、过去分词配合、介词、代词顺序。这四项能覆盖八成的错误。</div>
+  </article>
+</section>
+
+<section>
+  <h2 class="sec" id="plan"><span class="n">八</span>16 周学习路线</h2>
+  <p class="seclead">对应 A1 到 B2。每周 4–6 小时，读完对应小节 + 做 10 句自己造句。</p>
+  <article class="lesson">
+    <table>
+      <tr><th>周次</th><th>目标</th><th>读哪几节</th><th>产出</th></tr>
+      <tr><td>1–2</td><td>现在时 + 基本句子</td><td>1.2、4.1、3.2</td><td>用现在时写 10 句自我介绍</td></tr>
+      <tr><td>3–4</td><td>复合过去时 + 配合</td><td>1.3、2.1、3.7（宾语代词）</td><td>写一段"上周做了什么"</td></tr>
+      <tr><td>5–6</td><td>未完成过去时与对比</td><td>1.4、1.5</td><td>写 5 组"背景 + 事件"句对</td></tr>
+      <tr><td>7–8</td><td>将来时体系</td><td>1.8、1.9、1.10</td><td>写一份三个月计划</td></tr>
+      <tr><td>9–10</td><td>代词系统贯通</td><td>3.7、4.2、4.3</td><td>把 10 句改成代词形式</td></tr>
+      <tr><td>11–12</td><td>疑问、感叹、关系从句</td><td>4.4、4.5、4.7</td><td>就一篇短文出 8 个问题</td></tr>
+      <tr><td>13–14</td><td>虚拟式与条件式</td><td>2.4、2.5、2.6、4.10</td><td>写 10 句"必须/希望/假设"</td></tr>
+      <tr><td>15–16</td><td>书面语与综合输出</td><td>1.11、1.12、4.9、4.12、5.2</td><td>写 200 词议论文，套用 3 种从句</td></tr>
+    </table>
+    <div class="tip"><b>配合 TEF/TCF：</b>语法规则是通用的，考试差异在题型。写作部分把上面每阶段"产出"改成 80–120 词的短文；口语部分把同样的句子口头说三遍，直到不用想变位。</div>
+  </article>
+
+  <footer>
+    内容依据 <a href="https://www.prepmyfrench.com/grammar" target="_blank" rel="noopener" style="color:var(--emerald);font-weight:600">PrepMyFrench · Grammar</a> 的主题体系（Tenses / Verbs &amp; Moods / Parts of Speech / Sentence Structure / Conjugation，共 11 类 209 个主题）重写为中文精讲，例句与规则按标准法语补全。原页面由 Guillaume 审校，最后更新于 2026 年 7 月 11 日。
+    <br>本文件为个人学习用的中文整理版，可离线打开、可打印。
+  </footer>
+</section>
+</main>
+</div>
+<div class="totop" id="totop">↑</div>
+<script>
+var q=document.getElementById('q');
+q.addEventListener('input',function(){
+  var kw=q.value.trim().toLowerCase();
+  document.querySelectorAll('article.lesson').forEach(function(a){
+    a.classList.toggle('hidden', kw && a.textContent.toLowerCase().indexOf(kw)===-1);
+  });
+  document.querySelectorAll('h2.sec').forEach(function(h){
+    var any=false, n=h.nextElementSibling;
+    while(n && n.tagName!=='H2'){ if(n.classList && n.classList.contains('lesson') && !n.classList.contains('hidden')) any=true; n=n.nextElementSibling; }
+    h.classList.toggle('hidden', !!kw && !any);
+  });
+});
+var backTop=document.getElementById('totop');
+window.addEventListener('scroll',function(){ backTop.classList.toggle('show', window.scrollY>700); });
+backTop.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); window.scrollTo({top:0,behavior:'smooth'}); });
+</script>
+</body>
+</html>
