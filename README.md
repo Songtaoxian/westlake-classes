@@ -23,6 +23,7 @@ Chemistry:
 France:
 
     /duolingo-french-zh-study-guide
+    /french-grammar
 
 Photography:
 
