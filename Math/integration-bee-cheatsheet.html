@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integration Bee 积分技巧大全（扩充版）</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  :root{
+    --bg:#0f1117; --panel:#181b23; --panel2:#1f2330; --line:#2c3140;
+    --text:#e8eaf0; --muted:#9aa3b5; --accent:#7cc4ff; --accent2:#ffd479;
+    --green:#8ee6a8; --pink:#ff9ecb; --purple:#c9a6ff; --code:#11141b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.7;font-size:16px;}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 20px 80px;}
+  header{text-align:center;padding:24px 0 8px;}
+  header h1{font-size:30px;margin:0 0 6px;letter-spacing:1px;}
+  header p{color:var(--muted);margin:0;}
+  nav{position:sticky;top:0;background:rgba(15,17,23,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 0;z-index:10;margin:18px 0;}
+  nav .inner{max-width:1000px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px;}
+  nav a{color:var(--accent);text-decoration:none;font-size:13px;padding:4px 10px;
+    border:1px solid var(--line);border-radius:14px;}
+  nav a:hover{background:var(--panel2);}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;margin:22px 0;}
+  h2{font-size:22px;margin:0 0 14px;color:var(--accent2);
+    border-left:4px solid var(--accent2);padding-left:10px;}
+  h3{font-size:17px;color:var(--accent);margin:18px 0 8px;}
+  .formula{background:var(--panel2);border-left:3px solid var(--accent);
+    padding:12px 16px;border-radius:8px;margin:12px 0;overflow-x:auto;}
+  .example{background:var(--code);border:1px dashed var(--line);border-radius:10px;
+    padding:14px 18px;margin:14px 0;}
+  .example .q{color:var(--pink);font-weight:600;}
+  .answer{color:var(--green);}
+  details{margin:10px 0;background:var(--panel2);border-radius:8px;padding:10px 14px;}
+  summary{cursor:pointer;color:var(--accent);font-weight:600;}
+  details[open] summary{margin-bottom:8px;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;}
+  th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;}
+  th{background:var(--panel2);color:var(--accent2);}
+  .tip{background:#233047;border-left:3px solid var(--accent);padding:10px 14px;
+    border-radius:8px;margin:12px 0;color:#d6e4ff;}
+  .memorize{background:#3a2f1d;border-left:3px solid var(--accent2);padding:10px 14px;
+    border-radius:8px;margin:12px 0;}
+  .kill{background:#2d1f3d;border-left:3px solid var(--purple);padding:10px 14px;
+    border-radius:8px;margin:12px 0;color:#ecdfff;}
+  ul,ol{padding-left:22px;} li{margin:5px 0;}
+  code{background:var(--panel2);padding:2px 6px;border-radius:5px;color:var(--accent2);}
+  .tag{display:inline-block;font-size:12px;color:var(--bg);background:var(--green);
+    border-radius:6px;padding:1px 8px;margin-right:6px;font-weight:600;}
+  .badge{font-size:11px;color:var(--purple);border:1px solid var(--purple);
+    border-radius:6px;padding:0 6px;margin-left:6px;}
+  .toc-note{color:var(--muted);font-size:13px;text-align:center;margin-top:30px;}
+  .quiz details{background:var(--panel);}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏆 Integration Bee 积分技巧大全（扩充版）</h1>
+  <p>基础套路 · 高级杀招 · 复参数魔法 · 三角与反三角求导/积分总表 · Wallis 公式 · 必背常数 · 27 题模拟库 · 临场判断流程</p>
+</header>
+
+<nav>
+  <div class="inner">
+    <a href="#s1">1 凑微分/换元</a>
+    <a href="#s2">2 分部积分</a>
+    <a href="#s3">3 三角代换</a>
+    <a href="#s4">4 部分分式</a>
+    <a href="#s5">5 对称/反射</a>
+    <a href="#s6">6 特殊替换</a>
+    <a href="#s7">7 降幂/倍角</a>
+    <a href="#s7b">7.5 三角/反三角表</a>
+    <a href="#s8">8 Beta/Gamma/Wallis</a>
+    <a href="#s9">9 高斯积分</a>
+    <a href="#s10">10 Frullani ⭐</a>
+    <a href="#s11">11 含参求导 ⭐</a>
+    <a href="#s11b">11.5 复参数 ⭐</a>
+    <a href="#s12">12 双重积分交换</a>
+    <a href="#s13">13 级数展开</a>
+    <a href="#s14">14 对数积分/三角级数</a>
+    <a href="#s15">15 Wallis/乘积</a>
+    <a href="#s16">16 留数/围道</a>
+    <a href="#s17">17 必背常数表</a>
+    <a href="#s18">18 模拟题 27 道</a>
+    <a href="#s19">19 临场 Checklist</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- 1 -->
+<section id="s1">
+<h2>1. 凑微分 & 换元（先试这个）</h2>
+<p>看见"复合函数 × 内层导数"就凑。常用微分：</p>
+<div class="formula">
+$d(x^n)=nx^{n-1}dx,\ d(e^x)=e^x dx,\ d(\ln x)=\frac{dx}{x},\ d(\sin x)=\cos x dx,\ d(\tan x)=\sec^2x dx,\ d(\arctan x)=\frac{dx}{1+x^2}$
+</div>
+<h3>倒代换 $t=1/x$</h3>
+<p>适合 $\int_1^\infty$、大头在分母、被积函数是 $x$ 的齐次结构。</p>
+<div class="example">
+<div class="q">例 1：$\displaystyle\int_1^\infty \frac{\ln x}{x^2}dx$</div>
+$t=1/x$，$dx=-dt/t^2$：$I=\int_0^1(-\ln t)dt=1$。<span class="answer">答案 $1$</span>
+</div>
+<div class="example">
+<div class="q">例 2：$\displaystyle\int_0^\infty\frac{dx}{(1+x^2)^2}$（倒代换也可，但 $x=\tan\theta$ 更快）</div>
+$x=\tan\theta$，$dx=\sec^2\theta d\theta$：$I=\int_0^{\pi/2}\cos^2\theta d\theta=\frac\pi4$。<span class="answer">答案 $\pi/4$</span>
+</div>
+<h3>线性/二次整体代换</h3>
+<div class="example">
+<div class="q">例 3：$\displaystyle\int\frac{dx}{\sqrt{x^3+2}}\cdot\frac{x^2}{1}$ 型 → $u=x^3+2$，$du=3x^2dx$：$I=\frac23\sqrt{x^3+2}+C$。</div>
+</div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+<h2>2. 分部积分 $\int u\,dv=uv-\int v\,du$</h2>
+<p><b>LIATE 选 $u$</b>：Log &gt; Inverse 反三角 &gt; Algebra 多项式 &gt; Trig 三角 &gt; Exponential 指数，靠前的当 $u$。</p>
+<div class="example">
+<div class="q">例：$\displaystyle\int x^3 e^{x^2}dx$</div>
+令 $t=x^2$，$x^3dx=\tfrac12 t\,dt$，再分部：$I=\tfrac12 e^t(t-1)+C=\tfrac12(x^2-1)e^{x^2}+C$。
+<span class="answer">答案 $\frac12(x^2-1)e^{x^2}+C$</span>
+</div>
+<div class="tip">循环型 $\int e^{ax}\sin bx\,dx$：分部两次，右边重现自身，移项解方程。</div>
+<div class="example">
+<div class="q">例：$\displaystyle\int\cosh^{-1}x\,dx=x\cosh^{-1}x-\sqrt{x^2-1}+C$（取 $u=\cosh^{-1}x,\ dv=dx$）</div>
+</div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+<h2>3. 三角代换 & 万能公式</h2>
+<table>
+<tr><th>根号形式</th><th>代换</th><th>恒等式</th></tr>
+<tr><td>$\sqrt{a^2-x^2}$</td><td>$x=a\sin\theta$</td><td>$1-\sin^2=\cos^2$</td></tr>
+<tr><td>$\sqrt{a^2+x^2}$</td><td>$x=a\tan\theta$</td><td>$1+\tan^2=\sec^2$</td></tr>
+<tr><td>$\sqrt{x^2-a^2}$</td><td>$x=a\sec\theta$</td><td>$\sec^2-1=\tan^2$</td></tr>
+</table>
+<div class="example">
+<div class="q">例：$\displaystyle\int_1^2\frac{dx}{x\sqrt{x^2-1}}$</div>
+$x=\sec\theta$，$\theta:0\to\pi/3$：$I=\int_0^{\pi/3}d\theta=\pi/3$。<span class="answer">答案 $\pi/3$</span>
+</div>
+<h3>万能代换 $t=\tan\frac{x}{2}$（三角有理式保底）</h3>
+$$\sin x=\frac{2t}{1+t^2},\ \cos x=\frac{1-t^2}{1+t^2},\ dx=\frac{2dt}{1+t^2}$$
+<h3>双曲代换（根号里是 $x^2-1$ 且含 $x+\sqrt{x^2-1}$）</h3>
+<p>$x=\cosh t$，则 $\sqrt{x^2-1}=\sinh t$，$x+\sqrt{x^2-1}=e^t$，常让根号直接指数化。</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+<h2>4. 有理函数：部分分式</h2>
+<p>真分式按分母因式拆成 $\frac{A}{x-a}$ 与 $\frac{Bx+C}{x^2+bx+c}$（不可约二次）。</p>
+<div class="example">
+<div class="q">例：$\displaystyle\int\frac{dx}{(x+1)(x^2+1)}$</div>
+$$\frac1{(x+1)(x^2+1)}=\frac12\left(\frac1{x+1}-\frac{x-1}{x^2+1}\right)$$
+积分：$I=\tfrac12\ln|x+1|-\tfrac14\ln(x^2+1)+\tfrac12\arctan x+C$。
+</div>
+<div class="example">
+<div class="q">例：$\displaystyle\int_1^\infty\frac{dx}{x(x^2+1)}=\int_1^\infty\left(\frac1x-\frac{x}{x^2+1}\right)dx=\tfrac12\ln2$</div>
+</div>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+<h2>5. 对称区间：奇偶性 & 反射相加（King 法则）</h2>
+<ul>
+<li>奇函数在 $[-a,a]$ 积分为 $0$；偶函数 $=2\int_0^a$。</li>
+<li>反射：$I=\int_{-a}^a f(x)dx$，代 $x\to -x$ 得 $I=\int_{-a}^a f(-x)dx$，相加：$2I=\int_{-a}^a[f(x)+f(-x)]dx$。</li>
+</ul>
+<div class="example">
+<div class="q">例：$\displaystyle I=\int_{-\pi/2}^{\pi/2}\frac{\cos x}{1+e^x}dx$</div>
+反射后两式相加，$\frac1{1+e^x}+\frac1{1+e^{-x}}=1$：$2I=\int_{-\pi/2}^{\pi/2}\cos x dx=2$，$I=1$。<span class="answer">答案 $1$</span>
+</div>
+<div class="tip">同一招也用于 $[0,a]$：代 $x\to a-x$，$I=\int_0^a f(a-x)dx$，相加 $2I=\int_0^a[f(x)+f(a-x)]dx$。</div>
+<div class="example">
+<div class="q">例：$\displaystyle\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}dx=\frac\pi4$</div>
+代 $x\to\pi/2-x$ 得 $I=\int_0^{\pi/2}\frac{\cos x}{\sin x+\cos x}dx$，相加 $2I=\int_0^{\pi/2}1\,dx=\pi/2$。<span class="answer">答案 $\pi/4$</span>
+</div>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+<h2>6. 竞赛特殊替换（看出来就秒杀）</h2>
+<p>下面四招，每招都配一道"看见就该想到它"的题。<b>先认结构，再动手。</b></p>
+
+<h3>① $x\to\frac1x$：把 $\ln x$ 变成 $-\ln t$（区间被倒数翻面）</h3>
+<p><b>机制：</b>$x=\frac1t$ 时 $\ln x=-\ln t$，$\frac{dx}{x}=-\frac{dt}{t}$，而 $(0,\infty)$、$[1,\infty)\leftrightarrow[0,1]$ 互相对翻。所以"$\ln$ + 齐次结构"的积分常常变成自身的负值。</p>
+<div class="example">
+<div class="q">例 1：$\displaystyle I=\int_0^\infty\frac{\ln x}{1+x^2}dx$</div>
+<p>令 $x=\frac1t$，$dx=-\frac{dt}{t^2}$，$\ln x=-\ln t$，区间 $(0,\infty)$ 自映射：</p>
+$$I=\int_\infty^0\frac{-\ln t}{1+1/t^2}\left(-\frac{dt}{t^2}\right)
+=\int_0^\infty\frac{-\ln t}{t^2+1}dt=-I$$
+<p>故 $2I=0$。<span class="answer">答案 $I=0$</span></p>
+</div>
+<div class="tip"><b>附带收获（可当自查）：</b>同一代换把 $[0,1]$ 翻成 $[1,\infty)$，而 $\ln x$ 只在 $x>1$ 为正，于是
+$$\int_1^\infty\frac{\ln x}{1+x^2}dx=\int_0^1\frac{-\ln x}{1+x^2}dx=G\approx0.916$$
+$G$ 是 Catalan 常数。两半一正一负正好抵消成 0。</div>
+
+<h3>② Möbius 替换 $x=\frac{1-t}{1+t}$：搞定 $\frac{1-x}{1+x}$ 型，区间自己翻回自己</h3>
+<p><b>机制：</b>$x:0\to1$ 对应 $t:1\to0$（区间不变，只是反向），同时
+$$1+x=\frac{2}{1+t},\qquad 1+x^2=\frac{2(1+t^2)}{(1+t)^2},\qquad dx=-\frac{2\,dt}{(1+t)^2}$$
+三式一约，$\frac{dx}{1+x^2}=-\frac{dt}{1+t^2}$，分母又复原了。</p>
+<div class="example">
+<div class="q">例 2：$\displaystyle I=\int_0^1\frac{\ln(1+x)}{1+x^2}dx$</div>
+<p>代入 $x=\frac{1-t}{1+t}$，$\ln(1+x)=\ln\frac{2}{1+t}$：</p>
+$$I=\int_0^1\frac{\ln\frac{2}{1+t}}{1+t^2}dt
+=\ln2\int_0^1\frac{dt}{1+t^2}-I=\frac{\pi}{4}\ln2-I$$
+$$\Rightarrow\ 2I=\frac{\pi}{4}\ln2,\qquad I=\frac{\pi}{8}\ln2$$
+<span class="answer">答案 $\frac\pi8\ln2$</span>
+</div>
+<div class="tip"><b>同一题的第二条路：</b>$x=\tan\theta$ 后取 $\theta\to\frac\pi4-\theta$，靠 $(1+\tan\theta)\left(1+\tan(\frac\pi4-\theta)\right)=2$ 出结果（§5 反射相加）。两条路都是"凑出 $I=$ 常数 $-I$"。</div>
+
+<h3>③ 欧拉替换：把根号 $R=\sqrt{ax^2+bx+c}$ 有理化</h3>
+<table>
+<tr><th>情形</th><th>替换</th><th>为什么有效</th></tr>
+<tr><td>$a>0$</td><td>$R=\sqrt a\,x+t$</td><td>平方后 $x^2$ 项被消掉，$x$ 解成 $t$ 的有理式</td></tr>
+<tr><td>$c>0$</td><td>$R=xt+\sqrt c$</td><td>平方后常数项被消掉</td></tr>
+<tr><td>有两实根 $\alpha,\beta$</td><td>$R=t(x-\alpha)$</td><td>平方后两边约掉 $(x-\alpha)$</td></tr>
+</table>
+<div class="example">
+<div class="q">例 3（$c>0$ 型）：$\displaystyle I=\int\frac{dx}{x\sqrt{x^2+x+1}}$</div>
+<p>令 $R=\sqrt{x^2+x+1}=xt+1$。平方：$x^2+x+1=x^2t^2+2xt+1$，约去 1 后 $x^2(1-t^2)+x(1-2t)=0$，故</p>
+$$x=\frac{2t-1}{1-t^2},\qquad R=xt+1=\frac{t^2-t+1}{1-t^2},\qquad dx=\frac{2(t^2-t+1)}{(1-t^2)^2}dt$$
+<p>于是 $xR=\frac{(2t-1)(t^2-t+1)}{(1-t^2)^2}$，一大坨全部约掉：</p>
+$$\frac{dx}{xR}=\frac{2\,dt}{2t-1}\quad\Longrightarrow\quad I=\ln|2t-1|+C$$
+<p>回代 $t=\frac{R-1}{x}$，$2t-1=\frac{2\sqrt{x^2+x+1}-x-2}{x}$：</p>
+$$I=\ln\left|\frac{2\sqrt{x^2+x+1}-x-2}{x}\right|+C$$
+</div>
+<details><summary>另外两种情形的"套进去长什么样"</summary>
+<p><b>$a>0$ 型：</b>$\int\frac{dx}{\sqrt{1+x^2}}$，令 $\sqrt{1+x^2}=x+t$，则 $x=\frac{1-t^2}{2t}$，$R=\frac{1+t^2}{2t}$，$\frac{dx}{R}=-\frac{dt}{t}$：
+$$\int\frac{dx}{\sqrt{1+x^2}}=-\ln|t|+C=\ln\left(x+\sqrt{1+x^2}\right)+C\quad(t=R-x)$$</p>
+<p><b>两实根型：</b>$\int\frac{dx}{\sqrt{x^2-3x+2}}$（根 $1,2$），令 $R=t(x-1)$，得 $x=\frac{t^2-2}{t^2-1}$，$\frac{dx}{R}=\frac{2\,dt}{1-t^2}$：
+$$\int\frac{dx}{\sqrt{x^2-3x+2}}=\ln\left|\frac{1+t}{1-t}\right|+C,\qquad t=\frac{R}{x-1}$$</p>
+</details>
+<div class="tip"><b>实战建议：</b>欧拉替换是<b>最后手段</b>——它是"机械可算但算起来长"。能配方用 $x=a\sin\theta$ / $a\tan\theta$ / $a\sec\theta$（§3）或双曲代换，就别上欧拉。Bee 里真正用它的时候通常是因为上限很特殊、配方后区间不好看。</div>
+
+<h3>④ 令 $t=e^x$：把 $e^x$ 与 $\ln$ 一起压成有理式</h3>
+<p><b>机制：</b>$t=e^x\Rightarrow dx=\frac{dt}{t}$，且 $e^{kx}=t^k$、$\ln(\cdot)$ 里的 $e^x$ 变成 $t$，超函数组合立刻降级成有理函数。</p>
+<div class="example">
+<div class="q">例 4：$\displaystyle I=\int_0^\infty\ln(1+e^{-x})dx$</div>
+<p>令 $t=e^{-x}$，$dx=-\frac{dt}{t}$，$x:0\to\infty$ 对应 $t:1\to0$：</p>
+$$I=\int_1^0\ln(1+t)\left(-\frac{dt}{t}\right)=\int_0^1\frac{\ln(1+t)}{t}dt$$
+<p>用 $\ln(1+t)=\sum_{n\ge1}(-1)^{n+1}\frac{t^n}{n}$ 逐项积（§13）：</p>
+$$I=\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$$
+<span class="answer">答案 $\frac{\pi^2}{12}$</span>
+</div>
+<div class="tip"><b>同款小例：</b>$\int\frac{dx}{1+e^x}$，$t=e^x$ 得 $\int\frac{dt}{t(1+t)}=\ln t-\ln(1+t)$，即 $x-\ln(1+e^x)+C$。（也可直接写 $\frac{1}{1+e^x}=1-\frac{e^x}{1+e^x}$ 凑微分。）</div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+<h2>7. 降幂 / 倍角 / 三角恒等式</h2>
+<div class="formula">
+$\sin^2\theta=\frac{1-\cos2\theta}{2},\ \cos^2\theta=\frac{1+\cos2\theta}{2},\ \sin2\theta=2\sin\theta\cos\theta$
+</div>
+<div class="formula">
+$\sqrt{1+\cos2\theta}=\sqrt2\,|\cos\theta|,\ \sqrt{1-\cos2\theta}=\sqrt2\,|\sin\theta|$（根号结果非负，带绝对值）
+</div>
+<div class="formula">
+$\displaystyle\int\sin^2\theta d\theta=\frac\theta2-\frac{\sin2\theta}{4}+C,\quad
+\int\frac{d\theta}{\sin^2\theta}=-\cot\theta+C,\quad
+\int\frac{d\theta}{\cos^2\theta}=\tan\theta+C$
+</div>
+<div class="example">
+<div class="q">例：$\displaystyle\int\sin^2x\cos^2x\,dx$</div>
+$\sin^2x\cos^2x=\frac14\sin^22x=\frac18(1-\cos4x)$，$I=\frac{x}{8}-\frac{\sin4x}{32}+C$。
+</div>
+</section>
+
+<!-- 7.5 -->
+<section id="s7b">
+<h2>7.5 三角函数：求导 &amp; 积分总表（忘了就翻这里）</h2>
+
+<h3>① 六个基本函数求导</h3>
+<table>
+<tr><th>函数</th><th>导数</th><th>记法</th></tr>
+<tr><td>$\sin x$</td><td>$\cos x$</td><td>正向，无负号</td></tr>
+<tr><td>$\cos x$</td><td>$-\sin x$</td><td>唯一一个"自己变自己还带负号"</td></tr>
+<tr><td>$\tan x$</td><td>$\sec^2x=\dfrac{1}{\cos^2x}$</td><td>tan 导 = sec²</td></tr>
+<tr><td>$\cot x$</td><td>$-\csc^2x=-\dfrac{1}{\sin^2x}$</td><td>带负号</td></tr>
+<tr><td>$\sec x$</td><td>$\sec x\tan x$</td><td>sec 乘 tan</td></tr>
+<tr><td>$\csc x$</td><td>$-\csc x\cot x$</td><td>带负号</td></tr>
+</table>
+<div class="memorize"><b>一条规则搞定正负号：</b>凡是名字带 <b>co-</b> 的（$\cos,\cot,\csc$）求导都多一个负号；$\sin,\tan,\sec$ 一族没有负号。</div>
+
+<h3>② 六个基本积分（外加四个"微分反写"）</h3>
+<table>
+<tr><th>积分</th><th>结果</th></tr>
+<tr><td>$\displaystyle\int\sin x\,dx$</td><td>$-\cos x+C$</td></tr>
+<tr><td>$\displaystyle\int\cos x\,dx$</td><td>$\sin x+C$</td></tr>
+<tr><td>$\displaystyle\int\tan x\,dx$</td><td>$-\ln|\cos x|+C=\ln|\sec x|+C$</td></tr>
+<tr><td>$\displaystyle\int\cot x\,dx$</td><td>$\ln|\sin x|+C$</td></tr>
+<tr><td>$\displaystyle\int\sec x\,dx$</td><td>$\ln|\sec x+\tan x|+C$</td></tr>
+<tr><td>$\displaystyle\int\csc x\,dx$</td><td>$-\ln|\csc x+\cot x|+C=\ln\left|\tan\dfrac x2\right|+C$</td></tr>
+<tr><td>$\displaystyle\int\sec^2x\,dx$</td><td>$\tan x+C$</td></tr>
+<tr><td>$\displaystyle\int\csc^2x\,dx$</td><td>$-\cot x+C$</td></tr>
+<tr><td>$\displaystyle\int\sec x\tan x\,dx$</td><td>$\sec x+C$</td></tr>
+<tr><td>$\displaystyle\int\csc x\cot x\,dx$</td><td>$-\csc x+C$</td></tr>
+</table>
+<details><summary>$\int\sec x\,dx$ 怎么想到的（分子分母同乘 $\sec x+\tan x$）</summary>
+$$\int\sec x\,dx=\int\frac{\sec^2x+\sec x\tan x}{\sec x+\tan x}dx=\int\frac{d(\sec x+\tan x)}{\sec x+\tan x}=\ln|\sec x+\tan x|+C$$
+<p>$\csc x$ 同理：同乘 $\csc x+\cot x$，得到 $-\ln|\csc x+\cot x|$。</p>
+</details>
+<div class="tip"><b>Bee 里最常出现的"半成品"：</b>$\int\sec^3x\,dx$ 用分部两次（循环型）
+$$\int\sec^3x\,dx=\frac12\left(\sec x\tan x+\ln|\sec x+\tan x|\right)+C$$
+看到 $\sec^3$、$\csc^3$ 直接用，别现场推。</div>
+
+<h3>③ 反三角：求导 &amp; 积分（六个都要会）</h3>
+<table>
+<tr><th>$f(x)$</th><th>定义域</th><th>$f'(x)$</th><th>$\displaystyle\int f(x)dx$</th></tr>
+<tr><td>$\arcsin x$</td><td>$|x|\lt 1$</td><td>$\dfrac{1}{\sqrt{1-x^2}}$</td><td>$x\arcsin x+\sqrt{1-x^2}+C$</td></tr>
+<tr><td>$\arccos x$</td><td>$|x|\lt 1$</td><td>$-\dfrac{1}{\sqrt{1-x^2}}$</td><td>$x\arccos x-\sqrt{1-x^2}+C$</td></tr>
+<tr><td>$\arctan x$</td><td>全体实数</td><td>$\dfrac{1}{1+x^2}$</td><td>$x\arctan x-\dfrac12\ln(1+x^2)+C$</td></tr>
+<tr><td>$\operatorname{arccot}x$</td><td>全体实数</td><td>$-\dfrac{1}{1+x^2}$</td><td>$x\operatorname{arccot}x+\dfrac12\ln(1+x^2)+C$</td></tr>
+<tr><td>$\operatorname{arcsec}x$</td><td>$|x|\gt 1$</td><td>$\dfrac{1}{|x|\sqrt{x^2-1}}$</td><td>$x\operatorname{arcsec}x-\ln\left|x+\sqrt{x^2-1}\right|+C$</td></tr>
+<tr><td>$\operatorname{arccsc}x$</td><td>$|x|\gt 1$</td><td>$-\dfrac{1}{|x|\sqrt{x^2-1}}$</td><td>$x\operatorname{arccsc}x+\ln\left|x+\sqrt{x^2-1}\right|+C$</td></tr>
+</table>
+<div class="memorize"><b>符号规则和三角函数完全一致：</b>带 <b>co- 的</b>（$\arccos,\operatorname{arccot},\operatorname{arccsc}$）求导多一个负号；不带 co- 的（$\arcsin,\arctan,\operatorname{arcsec}$）没有负号。<br>
+<b>原函数列也有镜像关系：</b>$\arccos$ 就是把 $\arcsin$ 结果的根号项变号，$\operatorname{arccot}$ 就是把 $\arctan$ 的 $\ln$ 项变号。</div>
+<details><summary>为什么 $\int\arcsin x\,dx$ 长这样（分部，10 秒）</summary>
+<p>反三角单独出现，永远取 $u=\arcsin x,\ dv=dx$（LIATE 里的 I 优先级最高，见 §2）：</p>
+$$\int\arcsin x\,dx=x\arcsin x-\int\frac{x}{\sqrt{1-x^2}}dx$$
+<p>后一项凑微分：$\frac{x\,dx}{\sqrt{1-x^2}}=-\tfrac12\,d\sqrt{1-x^2}$ 的反写，即 $\int\frac{x\,dx}{\sqrt{1-x^2}}=-\sqrt{1-x^2}$，于是</p>
+$$\int\arcsin x\,dx=x\arcsin x+\sqrt{1-x^2}+C$$
+<p>$\arccos$ 只差一个负号：$x\arccos x-\sqrt{1-x^2}+C$。$\arctan$ 则是 $\int\frac{x}{1+x^2}dx=\frac12\ln(1+x^2)$，所以是减号。</p>
+</details>
+
+<h3>③′ 反过来的方向：哪些积分要用反三角收尾</h3>
+<p>这是 Bee 里更常考的方向——积分算着算着发现结果"不是初等函数的常规形态"，其实答案是反三角。</p>
+<table>
+<tr><th>标准型（$a\gt 0$）</th><th>结果</th><th>识别信号</th></tr>
+<tr><td>$\displaystyle\int\frac{dx}{\sqrt{a^2-x^2}}$</td><td>$\arcsin\dfrac xa+C$</td><td>分母 $\sqrt{\ }$，根号里是"常数减平方"</td></tr>
+<tr><td>$\displaystyle\int\frac{dx}{a^2+x^2}$</td><td>$\dfrac1a\arctan\dfrac xa+C$</td><td>分母是"平方加常数"，分子常数</td></tr>
+<tr><td>$\displaystyle\int\frac{dx}{x\sqrt{x^2-a^2}}$</td><td>$\dfrac1a\operatorname{arcsec}\left|\dfrac xa\right|+C$</td><td>分母 $x$ 乘根号，根号里"平方减常数"</td></tr>
+<tr><td>$\displaystyle\int\frac{dx}{a^2-x^2}$</td><td>$\dfrac{1}{2a}\ln\left|\dfrac{a+x}{a-x}\right|+C$</td><td>这个<b>不是</b>反三角，是 $\ln$（别混）</td></tr>
+<tr><td>$\displaystyle\int\frac{dx}{\sqrt{x^2\pm a^2}}$</td><td>$\ln\left|x+\sqrt{x^2\pm a^2}\right|+C$</td><td>也是 $\ln$（即 $\sinh^{-1},\cosh^{-1}$）</td></tr>
+<tr><td>$\displaystyle\int\sqrt{a^2-x^2}\,dx$</td><td>$\dfrac x2\sqrt{a^2-x^2}+\dfrac{a^2}{2}\arcsin\dfrac xa+C$</td><td>圆面积/半圆题，常配 $0\to a$ 得 $\frac{\pi a^2}{4}$</td></tr>
+<tr><td>$\displaystyle\int\frac{dx}{(a^2+x^2)^2}$</td><td>$\dfrac{x}{2a^2(a^2+x^2)}+\dfrac{1}{2a^3}\arctan\dfrac xa+C$</td><td>$a=1$ 时就是 $\frac{x}{2(1+x^2)}+\frac12\arctan x$</td></tr>
+</table>
+<div class="example">
+<div class="q">例 1（配方 → $\arctan$）：$\displaystyle\int\frac{dx}{x^2+4x+13}$</div>
+配方 $(x+2)^2+9$，视作 $u=x+2,\ a=3$：$I=\dfrac13\arctan\dfrac{x+2}{3}+C$。<span class="answer">答案 $\frac13\arctan\frac{x+2}{3}+C$</span>
+</div>
+<div class="example">
+<div class="q">例 2（$x=a\sec\theta$ → $\operatorname{arcsec}$）：$\displaystyle\int\frac{dx}{x\sqrt{x^2-4}}$</div>
+$x=2\sec\theta$，$dx=2\sec\theta\tan\theta\,d\theta$，$\sqrt{x^2-4}=2\tan\theta$：
+$$I=\int\frac{2\sec\theta\tan\theta}{2\sec\theta\cdot2\tan\theta}d\theta=\frac12\int d\theta=\frac12\theta+C=\frac12\operatorname{arcsec}\frac x2+C$$
+<span class="answer">答案 $\frac12\operatorname{arcsec}\frac x2+C$</span>（$x\gt2$）
+</div>
+<div class="example">
+<div class="q">例 3（Bee 爱考的面积型）：$\displaystyle\int_0^a\sqrt{a^2-x^2}\,dx$</div>
+套上表最后第二行：$\left[\frac x2\sqrt{a^2-x^2}+\frac{a^2}{2}\arcsin\frac xa\right]_0^a=0+\frac{a^2}{2}\cdot\frac\pi2=\frac{\pi a^2}{4}$。
+<span class="answer">答案 $\frac{\pi a^2}{4}$</span>（就是四分之一圆面积，可用几何秒答）
+</div>
+<div class="tip"><b>最省事的判断法：</b>先看根号里是 $a^2-x^2$ 还是 $x^2-a^2$——<b>"常数减平方"→ $\arcsin$，"平方减常数"→ $\ln$ 或 $\operatorname{arcsec}$</b>。没有根号、分母是二次三项式 → 配方后 $\arctan$（或部分分式）。</div>
+
+<h3>③″ 反双曲（和上面一一对应，写 $\ln$ 也行）</h3>
+<table>
+<tr><th>$f(x)$</th><th>对数形式</th><th>$f'(x)$</th><th>$\displaystyle\int f(x)dx$</th></tr>
+<tr><td>$\sinh^{-1}x$</td><td>$\ln\left(x+\sqrt{x^2+1}\right)$</td><td>$\dfrac{1}{\sqrt{x^2+1}}$</td><td>$x\sinh^{-1}x-\sqrt{x^2+1}+C$</td></tr>
+<tr><td>$\cosh^{-1}x$</td><td>$\ln\left(x+\sqrt{x^2-1}\right)$</td><td>$\dfrac{1}{\sqrt{x^2-1}}$</td><td>$x\cosh^{-1}x-\sqrt{x^2-1}+C$</td></tr>
+<tr><td>$\tanh^{-1}x$</td><td>$\dfrac12\ln\dfrac{1+x}{1-x}$</td><td>$\dfrac{1}{1-x^2}$</td><td>$x\tanh^{-1}x+\dfrac12\ln(1-x^2)+C$</td></tr>
+</table>
+<div class="tip"><b>和反三角对照记：</b>$\sinh^{-1}x=\ln(x+\sqrt{x^2+1})$ 对应 $\int\frac{dx}{\sqrt{x^2+1}}$；$\cosh^{-1}x=\ln(x+\sqrt{x^2-1})$ 对应 $\int\frac{dx}{\sqrt{x^2-1}}$；$\tanh^{-1}x$ 对应 $\int\frac{dx}{1-x^2}$。<b>区别只在根号里的加减号</b>——这也是为什么表里 $\arcsin$ 是 $1-x^2$、$\sinh^{-1}$ 是 $1+x^2$。</div>
+<div class="kill"><b>三条记忆钩子：</b>
+<ol>
+<li>反函数的原函数，形式永远是 $x\cdot f^{-1}(x)-(\text{某个更好算的东西})$——因为分部后剩下的 $x\cdot (f^{-1})'$ 要么是根号、要么是 $\frac{x}{1+x^2}$，都好积。</li>
+<li>$\arcsin/\arccos$ 的原函数必带 $\sqrt{1-x^2}$；$\arctan/\operatorname{arccot}$ 的原函数必带 $\ln(1+x^2)$。</li>
+<li>考场上忘了符号，就用 $x=0$ 处求导验一下（$\frac{d}{dx}$ 代 $x=0$ 和原式对一对）。</li>
+</ol></div>
+
+<h3>④ 积化和差（把"乘"变成"加"，三角乘积必用）</h3>
+<div class="formula">
+$$\sin A\cos B=\tfrac12\left[\sin(A+B)+\sin(A-B)\right]$$
+$$\cos A\cos B=\tfrac12\left[\cos(A-B)+\cos(A+B)\right]$$
+$$\sin A\sin B=\tfrac12\left[\cos(A-B)-\cos(A+B)\right]$$
+</div>
+<div class="example">
+<div class="q">例：$\displaystyle\int_0^{\pi}\sin3x\cos2x\,dx$</div>
+$\sin3x\cos2x=\frac12(\sin5x+\sin x)$，在 $[0,\pi]$ 上 $\int\sin5x\,dx=\frac{2}{5}$、$\int\sin x\,dx=2$：
+$$I=\frac12\left(\frac25+2\right)=\frac65$$
+<span class="answer">答案 $\frac65$</span>
+</div>
+<div class="tip"><b>整周期归零：</b>$\int_0^{2\pi}\sin mx\cos nx\,dx=0$ 只要 $m\ne n$；$\int_0^{\pi}\sin mx\cos nx\,dx=0$ 当 $m-n$ 为偶数。做"正交性"题先看区间长度。</div>
+
+<h3>⑤ $\displaystyle\int\sin^m x\cos^n x\,dx$ 三条路</h3>
+<table>
+<tr><th>情形</th><th>做法</th><th>例</th></tr>
+<tr><td>$m$ 奇</td><td>拆一个 $\sin x$ 去凑 $d(\cos x)$，令 $u=\cos x$</td><td>$\int\sin^3x\,dx=\int(1-\cos^2x)(-d\cos x)=\frac{\cos^3x}{3}-\cos x+C$</td></tr>
+<tr><td>$n$ 奇</td><td>拆一个 $\cos x$ 去凑 $d(\sin x)$，令 $u=\sin x$</td><td>$\int\sin^2x\cos^3x\,dx=\frac{\sin^3x}{3}-\frac{\sin^5x}{5}+C$</td></tr>
+<tr><td>都偶</td><td>降幂两次（或直接用 §8 的 Beta / Wallis）</td><td>$\int\sin^2x\cos^2x\,dx=\frac x8-\frac{\sin4x}{32}+C$</td></tr>
+</table>
+<div class="kill"><b>区间是 $[0,\pi/2]$ 且 $m,n$ 都是非负整数 → 直接 Beta：</b>
+$$\int_0^{\pi/2}\sin^m x\cos^n x\,dx=\frac12 B\!\left(\frac{m+1}{2},\frac{n+1}{2}\right)$$
+例：$\int_0^{\pi/2}\sin^3x\cos^2x\,dx=\frac12B(2,\tfrac32)=\frac{2}{15}$。</div>
+
+<h3>⑥ $\tan$ / $\cot$ 的幂（换元 $u=\tan x$）</h3>
+<div class="formula">
+$$\int\tan^n x\,dx=\frac{\tan^{n-1}x}{n-1}-\int\tan^{n-2}x\,dx\qquad(n\ge2)$$
+$$\int\cot^n x\,dx=-\frac{\cot^{n-1}x}{n-1}-\int\cot^{n-2}x\,dx$$
+</div>
+<div class="example">
+<div class="q">例：$\displaystyle\int_0^{\pi/4}\tan^3x\,dx$</div>
+递推：$\int\tan^3=\frac{\tan^2x}{2}+\ln|\cos x|$，代入得 $\frac12+\ln\frac{1}{\sqrt2}=\frac12-\frac{\ln2}{2}$。
+<span class="answer">答案 $\frac{1-\ln2}{2}$</span>
+</div>
+
+<h3>⑦ 30 秒自查（点开对答案）</h3>
+<details><summary>(a) $\displaystyle\int\frac{dx}{\sin x\cos x}$</summary>
+$\frac{1}{\sin x\cos x}=\frac{\sin^2+\cos^2}{\sin x\cos x}=\tan x+\cot x$，故 $=\ln|\tan x|+C$。（也可令 $u=\sin2x$）</details>
+<details><summary>(b) $\displaystyle\int_0^{\pi/2}\frac{dx}{1+\tan^{2020}x}$</summary>
+令 $x\to\frac\pi2-x$，$2I=\int_0^{\pi/2}1\,dx=\frac\pi2$，$I=\frac\pi4$（King 法则，见 §5）。</details>
+<details><summary>(c) $\displaystyle\int\sec^4x\,dx$</summary>
+$=(1+\tan^2x)\,d(\tan x)=\tan x+\frac{\tan^3x}{3}+C$。</details>
+<details><summary>(d) $\displaystyle\int\sin x\sin2x\sin3x\,dx$ 的"套路上限"</summary>
+先 $\sin x\sin3x=\frac12(\cos2x-\cos4x)$，再乘 $\sin2x$ 用积化和差，全化成 $\sin6x,\sin2x$ 之类的一次式，逐项积。</details>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+<h2>8. Beta / Gamma（把定积分换成阶乘与 √π 的查表工具）</h2>
+<div class="tip"><b>这一节只干一件事：</b>把"幂函数 × 指数"或"幂函数 × $(1-x)$ 的幂"这类定积分，一次性换成 $\Gamma$（阶乘）或 $B$（Beta）的值，<b>不找原函数</b>。<br>
+<b>三步走：</b>① 认型——是 $[0,\infty)$ 上的 $t^{\alpha}e^{-t}$（走 $\Gamma$）还是 $[0,1]$ 上的 $x^{\alpha}(1-x)^{\beta}$（走 $B$）；② 读出参数——注意 $t^{s-1}$ 里要"指数 $+1$"；③ 套公式化简。</div>
+
+<h3>⓪ 先建立直觉：这两个函数到底是什么</h3>
+<p><b>$\Gamma$ 是"阶乘的连续版本"。</b>整数阶乘只回答 $0!,1!,2!,\dots$，可如果你要算 $\left(\frac12\right)!$、$(\sqrt2)!$ 呢？把阶乘推广到实数并且保持光滑，得到的就是 Gamma：</p>
+$$\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}dt\quad(s\gt 0),\qquad \Gamma(n+1)=n!$$
+<p><b>为什么定义式必须是这个形状？</b>因为对它分部积分一次，幂次正好降 1：</p>
+$$\int_0^\infty t^{s}e^{-t}dt=\Big[-t^{s}e^{-t}\Big]_0^\infty+s\int_0^\infty t^{s-1}e^{-t}dt=s\,\Gamma(s)$$
+<p>也就是 $\Gamma(s+1)=s\Gamma(s)$——这正是 $n!=n\cdot(n-1)!$ 的连续版。起点 $\Gamma(1)=\int_0^\infty e^{-t}dt=1=0!$，于是所有整数处自动等于阶乘。<br>
+（$\Gamma$ 在 $(0,\infty)$ 上光滑、下凸，$\Gamma(1)=\Gamma(2)=1$，在 $s\approx1.4616$ 处取最小值 $\approx0.8856$。）</p>
+<details><summary>为什么 $\Gamma\!\left(\tfrac12\right)=\sqrt\pi$（一步换元，转成高斯积分）</summary>
+$$\Gamma\!\left(\tfrac12\right)=\int_0^\infty t^{-1/2}e^{-t}dt$$
+<p>令 $t=u^2$，$dt=2u\,du$，则 $t^{-1/2}=\frac1u$：</p>
+$$\Gamma\!\left(\tfrac12\right)=\int_0^\infty\frac{1}{u}e^{-u^2}\cdot 2u\,du=2\int_0^\infty e^{-u^2}du=2\cdot\frac{\sqrt\pi}{2}=\sqrt\pi$$
+<p>用的是 §9 的高斯积分。这就是"$\frac12$ 的阶乘等于 $\frac{\sqrt\pi}{2}$"的来历。</p>
+</details>
+
+<p><b>$B$ 是"两个幂一起一落"的积分，本质是概率里的归一化常数。</b></p>
+$$B(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}dx\quad(p,q\gt 0)$$
+<p>概率论里的 Beta 分布密度是 $\dfrac{x^{p-1}(1-x)^{q-1}}{B(p,q)}$——分母这个 $B(p,q)$ 就是"让总概率等于 1"的系数。所以凡是被积式是"$x$ 的幂 × $(1-x)$ 的幂"，天生就是 Beta 的地盘。</p>
+<details><summary>$B(p,q)=\dfrac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$ 怎么来的（二重积分换元）</summary>
+<p>把两个 $\Gamma$ 乘起来，用两个哑变量 $x,y$：</p>
+$$\Gamma(p)\Gamma(q)=\int_0^\infty\!\!\int_0^\infty x^{p-1}y^{q-1}e^{-(x+y)}dx\,dy$$
+<p>换元 $x=rt,\ y=r(1-t)$（$r\gt0,\ 0\lt t\lt1$），雅可比为 $r$：</p>
+$$=\int_0^\infty\!\!\int_0^1(rt)^{p-1}\big(r(1-t)\big)^{q-1}e^{-r}\,r\,dt\,dr
+=\underbrace{\int_0^1t^{p-1}(1-t)^{q-1}dt}_{B(p,q)}\cdot\underbrace{\int_0^\infty r^{p+q-1}e^{-r}dr}_{\Gamma(p+q)}$$
+<p>两边除以 $\Gamma(p+q)$ 即得。直观理解：二重积分里那个 $e^{-(x+y)}$ 的"总指数"被 $r$ 一口吃掉，剩下的 $t$ 部分就是 $B$。</p>
+</details>
+<p><b>为什么三角形式也是一个 $B$：</b>在 $\int_0^{\pi/2}\sin^ax\cos^bx\,dx$ 中令 $u=\sin^2x$，则 $du=2\sin x\cos x\,dx$、$\cos^2x=1-u$：</p>
+$$\int_0^{\pi/2}\sin^ax\cos^bx\,dx=\frac12\int_0^1u^{\frac{a-1}{2}}(1-u)^{\frac{b-1}{2}}du=\frac12B\!\left(\frac{a+1}{2},\frac{b+1}{2}\right)$$
+<p>指数里的"除以 2"就是开平方留下的痕迹——这也是 ④ 那个公式的来源。</p>
+<div class="memorize"><b>三者关系一眼看清：</b>
+<ul>
+<li>$\Gamma$ 是<b>母函数</b>（阶乘的连续化）；$B$ 由两个 $\Gamma$ 拼成：$B=\frac{\Gamma\Gamma}{\Gamma}$。</li>
+<li><b>Wallis（⑤）是 $B$ 的整数幂特例</b>，所以结果长得像双阶乘之比。</li>
+<li>整数时 $B(m+1,n+1)=\dfrac{m!\,n!}{(m+n+1)!}=\dfrac{1}{(m+n+1)\binom{m+n}{m}}$，和组合数直接挂钩。</li>
+<li>反射公式（③）则把 $\Gamma$ 和 $\sin$ 连起来，专门对付"分数 + 补数"。</li>
+</ul></div>
+
+<h3>① Gamma：$\displaystyle\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}dt\quad(s\gt 0)$</h3>
+<div class="formula">
+$$\Gamma(s+1)=s\,\Gamma(s),\qquad \Gamma(n+1)=n!\quad(n=0,1,2,\dots),\qquad \Gamma(1)=1,\qquad \Gamma\!\left(\tfrac12\right)=\sqrt\pi$$
+</div>
+<div class="memorize"><b>怎么对参数：</b>被积式里的指数是 $\alpha$，那 $s=\alpha+1$。所以
+$$\int_0^\infty t^{\alpha}e^{-t}dt=\Gamma(\alpha+1)$$
+指数是整数就直接是阶乘；指数是 $\frac12$ 就冒 $\sqrt\pi$。若指数上是 $e^{-at}$，先换元 $u=at$，结果多一个 $\dfrac{1}{a^{\alpha+1}}$。</div>
+<div class="example">
+<div class="q">例 1：$\displaystyle\int_0^\infty x^{5}e^{-x}dx$</div>
+$\alpha=5\Rightarrow s=6$：$=\Gamma(6)=5!=120$。<span class="answer">答案 $120$</span>
+</div>
+<div class="example">
+<div class="q">例 2：$\displaystyle\int_0^\infty \sqrt{x}\,e^{-2x}dx$</div>
+$\sqrt x=x^{1/2}\Rightarrow s=\frac32$；换元 $u=2x,\ dx=\frac{du}{2}$：
+$$I=\frac{1}{2^{3/2}}\int_0^\infty u^{1/2}e^{-u}du=\frac{\Gamma(3/2)}{2\sqrt2}=\frac{\frac{\sqrt\pi}{2}}{2\sqrt2}=\frac{\sqrt\pi}{4\sqrt2}$$
+<span class="answer">答案 $\dfrac{\sqrt\pi}{4\sqrt2}$</span>
+</div>
+
+<h3>② Beta：$\displaystyle B(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}dx=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$</h3>
+<div class="formula">
+换元 $x=\dfrac{t}{1+t}$ 后得到的等价形式（处理 $[0,\infty)$ 上的有理式非常好用）：
+$$B(p,q)=\int_0^\infty\frac{t^{p-1}}{(1+t)^{p+q}}dt$$
+</div>
+<div class="memorize"><b>怎么对参数：</b>上限 $1$、下限 $0$、被积式是 $x^{\alpha}(1-x)^{\beta}$ ⇒ $p=\alpha+1$、$q=\beta+1$——<b>两个指数各加 1</b>。<br>
+整数情形可背成阶乘比：$\displaystyle\int_0^1 x^m(1-x)^n dx=\frac{m!\,n!}{(m+n+1)!}$。</div>
+<div class="example">
+<div class="q">例 3：$\displaystyle\int_0^1 x^2(1-x)^3dx$</div>
+$\alpha=2,\ \beta=3\Rightarrow p=3,\ q=4$：
+$$B(3,4)=\frac{\Gamma(3)\Gamma(4)}{\Gamma(7)}=\frac{2!\cdot 3!}{6!}=\frac{12}{720}=\frac1{60}$$
+<span class="answer">答案 $\frac{1}{60}$</span>
+</div>
+<div class="example">
+<div class="q">例 4（用几何自查）：$\displaystyle\int_0^1\sqrt{x(1-x)}\,dx$</div>
+$\alpha=\beta=\frac12\Rightarrow p=q=\frac32$：
+$$B\!\left(\tfrac32,\tfrac32\right)=\frac{\Gamma(3/2)^2}{\Gamma(3)}=\frac{(\sqrt\pi/2)^2}{2}=\frac{\pi}{8}$$
+<span class="answer">答案 $\frac\pi8$</span>——它正好是半径 $\frac12$ 的半圆面积 $\frac12\pi\left(\frac12\right)^2$，可当验算。
+</div>
+<div class="example">
+<div class="q">例 5（用 $B$ 的第二种形式）：$\displaystyle\int_0^\infty\frac{x^{a-1}}{1+x}dx=\frac{\pi}{\sin\pi a}\quad(0\lt a\lt 1)$</div>
+对照 $\int_0^\infty\frac{t^{p-1}}{(1+t)^{p+q}}dt$，这里 $p=a$、$p+q=1\Rightarrow q=1-a$：
+$$B(a,1-a)=\Gamma(a)\Gamma(1-a)\overset{\text{反射公式}}{=}\frac{\pi}{\sin\pi a}$$
+<span class="answer">答案 $\frac{\pi}{\sin\pi a}$</span>
+</div>
+
+<h3>③ 反射公式（把 $\Gamma$ 和 $\sin$ 连起来）</h3>
+<div class="formula">
+$$\Gamma(p)\Gamma(1-p)=\frac{\pi}{\sin\pi p}\qquad\text{常用特例：}\Gamma\!\left(\tfrac12\right)^2=\pi$$
+</div>
+<div class="tip"><b>什么时候用：</b>$\Gamma$ 里出现"互补的两个分数"（$\Gamma(\frac13)\Gamma(\frac23)$、$\Gamma(\frac14)\Gamma(\frac34)$、$\Gamma(\frac54)\Gamma(\frac34)$ 这类）就别硬算了，直接换成 $\dfrac{\pi}{\sin\pi p}$。</div>
+
+<h3>④ 三角形式（和 Wallis 同源，处理"分数次幂"的 $\sin/\cos$）</h3>
+<div class="formula">
+$$\int_0^{\pi/2}\sin^{a}x\cos^{b}x\,dx=\frac12B\!\left(\frac{a+1}{2},\frac{b+1}{2}\right)
+=\frac{\Gamma\!\left(\frac{a+1}{2}\right)\Gamma\!\left(\frac{b+1}{2}\right)}{2\,\Gamma\!\left(\frac{a+b+2}{2}\right)}$$
+</div>
+<div class="example">
+<div class="q">例 6（整数幂，和 Wallis 对得上）：$\displaystyle\int_0^{\pi/2}\sin^3x\cos^2x\,dx$</div>
+$a=3,\ b=2$：$\frac12B\!\left(2,\frac32\right)=\frac12\cdot\frac{\Gamma(2)\Gamma(3/2)}{\Gamma(7/2)}=\frac12\cdot\frac{1\cdot\frac{\sqrt\pi}{2}}{\frac{15}{8}\sqrt\pi}=\frac{2}{15}$。
+<span class="answer">答案 $\frac{2}{15}$</span>
+</div>
+<div class="example">
+<div class="q">例 7（分数次幂，Wallis 管不了，$B$ 照做）：$\displaystyle\int_0^{\pi/2}\sqrt{\sin x}\,dx$</div>
+$a=\frac12,\ b=0$：$\frac12B\!\left(\frac34,\frac12\right)=\frac{\Gamma(3/4)\sqrt\pi}{2\,\Gamma(5/4)}$，再用 $\Gamma(5/4)=\frac14\Gamma(1/4)$：
+<span class="answer">答案 $\dfrac{2\sqrt\pi\,\Gamma(3/4)}{\Gamma(1/4)}$</span>
+</div>
+
+<h3>⑤ Wallis 公式（$[0,\pi/2]$ 上的 $\sin^n,\cos^n$，必背）</h3>
+<p>它其实是 ④ 在"整数幂"时的特例，但因为出镜率太高，单独背。<b>前提：区间必须是 $[0,\pi/2]$。</b></p>
+<div class="formula">
+$$\int_0^{\pi/2}\sin^n x\,dx=\int_0^{\pi/2}\cos^n x\,dx=
+\begin{cases}\dfrac{\pi}{2}\cdot\dfrac{(n-1)!!}{n!!}, & n\text{ 为偶数}\\[10pt]
+\dfrac{(n-1)!!}{n!!}, & n\text{ 为奇数}\end{cases}$$
+</div>
+<p><b>双阶乘（double factorial）定义：</b></p>
+<div class="formula">
+$n!!=n(n-2)(n-4)\cdots$（每步减 2，直到 1 或 2 停）；
+$(2n)!!=2\cdot4\cdots 2n=2^n n!,\qquad (2n-1)!!=1\cdot3\cdots(2n-1)=\dfrac{(2n)!}{2^n n!}$
+</div>
+<div class="memorize">
+<b>口诀：</b>「分子从 $n-1$ 开始隔一乘，分母从 $n$ 开始隔一乘；<b>偶数补个 $\frac\pi2$，奇数不补</b>。」<br>
+记法：$n$ 偶 → $n=0$ 时结果应是 $\frac\pi2$（因为被积函数 $=1$），所以偶次必须带 $\frac\pi2$；$n$ 奇 → $n=1$ 时 $\int_0^{\pi/2}\sin x\,dx=1$，无 $\pi$。
+</div>
+
+<details><summary>为什么？递推证明（分部积分 + 夹逼，20 秒）</summary>
+<p>设 $I_n=\displaystyle\int_0^{\pi/2}\sin^n x\,dx$。取 $u=\sin^{n-1}x,\ dv=\sin x\,dx$：</p>
+$$I_n=\Big[-\sin^{n-1}x\cos x\Big]_0^{\pi/2}+(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\,dx$$
+<p>边界项为 $0$，再用 $\cos^2x=1-\sin^2x$：</p>
+$$I_n=(n-1)\big(I_{n-2}-I_n\big)\ \Longrightarrow\ nI_n=(n-1)I_{n-2}\ \Longrightarrow\ I_n=\frac{n-1}{n}I_{n-2}$$
+<p>起点 $I_0=\dfrac\pi2$、$I_1=1$，连乘即得上式。（$\cos^n$ 同理，代 $x\to\frac\pi2-x$ 可互换。）</p>
+</details>
+
+<div class="example">
+<div class="q">例 1（$n=2$，偶）：$\displaystyle\int_0^{\pi/2}\cos^2\theta\,d\theta$</div>
+$\dfrac{1!!}{2!!}\cdot\dfrac\pi2=\dfrac12\cdot\dfrac\pi2=\dfrac\pi4$。
+<span class="answer">答案 $\pi/4$</span>（与降幂法一致：$\cos^2\theta=\frac{1+\cos2\theta}{2}$）
+</div>
+<div class="example">
+<div class="q">例 2（$n=4$，偶）：$\displaystyle\int_0^{\pi/2}\cos^4x\,dx$</div>
+$\dfrac{3!!}{4!!}\cdot\dfrac\pi2=\dfrac{3}{8}\cdot\dfrac\pi2=\dfrac{3\pi}{16}$。<span class="answer">答案 $3\pi/16$</span>
+</div>
+<div class="example">
+<div class="q">例 3（$n=3$，奇）：$\displaystyle\int_0^{\pi/2}\cos^3x\,dx$</div>
+$\dfrac{2!!}{3!!}=\dfrac23$。<span class="answer">答案 $2/3$</span>
+</div>
+<div class="example">
+<div class="q">例 4（$n=5$，奇）：$\displaystyle\int_0^{\pi/2}\sin^5x\,dx$</div>
+$\dfrac{4!!}{5!!}=\dfrac{4\cdot2}{5\cdot3\cdot1}=\dfrac{8}{15}$。<span class="answer">答案 $8/15$</span>
+</div>
+
+<h3>⑥ 配套变形（同一族，一起背）</h3>
+<div class="formula">
+$\displaystyle\int_0^{\pi}\sin^n x\,dx=2\int_0^{\pi/2}\sin^n x\,dx$（对称，注意 $\cos$ 在 $[0,\pi]$ 上不成立）<br>
+$\displaystyle\int_0^{\pi/2}\sin^a x\cos^b x\,dx=\frac12 B\!\left(\frac{a+1}{2},\frac{b+1}{2}\right)=\frac{\Gamma\!\left(\frac{a+1}{2}\right)\Gamma\!\left(\frac{b+1}{2}\right)}{2\,\Gamma\!\left(\frac{a+b+2}{2}\right)}$
+</div>
+<div class="tip">上面这两行是"换区间 / 换底"的两条通用改写：$[0,\pi]$ 上被积函数关于 $\frac\pi2$ 对称，所以正好是该半区间的 2 倍；而分数次幂的乘积就交给 ④ 的 $B$。</div>
+
+<div class="tip"><b>常见坑：</b>
+<ul>
+<li>积分上限必须是 $\frac\pi2$（$[0,\pi]$ 要乘 2，$[0,2\pi]$ 上 $\cos^{2n}$ 是 $4\int_0^{\pi/2}$）。</li>
+<li>奇次<b>不带</b> $\pi$；偶次<b>必带</b> $\frac\pi2$——用 $n=0,1$ 两个特例自查最保险。</li>
+<li>$n$ 是"幂次"不是"项数"：$n=2$ 只剩一个因子，别写成 $\frac{1\cdot3}{2\cdot4}$。</li>
+<li>被积函数 $\ge0$ ⇒ 结果必须 $>0$；若算出负数，一定是奇偶判错。</li>
+</ul></div>
+<div class="kill"><b>识别信号：</b>区间 $[0,\pi/2]$＋纯 $\sin^n$ 或 $\cos^n$（$n$ 为正整数）→ 直接写 Wallis，别去降幂硬积；$n\ge4$ 时降幂要展开好几次，Wallis 一步到位。</div>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+<h2>9. 高斯积分 & 配方</h2>
+<div class="formula">
+$\displaystyle\int_{-\infty}^\infty e^{-a x^2}dx=\sqrt{\frac\pi a}\ (a>0),\quad
+\int_0^\infty e^{-a x^2}dx=\frac12\sqrt{\frac\pi a}$
+</div>
+<p>$e^{-Ax^2+Bx+C}$ 先配方 $-A(x-h)^2+k$，提出 $e^k$ 再套。</p>
+<div class="example">
+<div class="q">例：$\displaystyle\int_{-\infty}^\infty e^{-2x^2-5x-3}dx$</div>
+配方 $-2(x+\tfrac54)^2+\tfrac18$：$I=e^{1/8}\sqrt{\pi/2}$。<span class="answer">答案 $e^{1/8}\sqrt{\pi/2}$</span>
+</div>
+<div class="formula">
+$\int_0^\infty e^{-x^2}\cos(2bx)dx=\frac{\sqrt\pi}{2}e^{-b^2}$（高斯+含参求导）；
+$\operatorname{erf}(x)=\frac2{\sqrt\pi}\int_0^x e^{-t^2}dt,\ \operatorname{erf}(\infty)=1$
+</div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+<h2>10. ⭐ Frullani 积分（高级杀招）</h2>
+<div class="formula">
+若 $f$ 连续、$f(\infty)$ 存在：
+$$\int_0^\infty\frac{f(bx)-f(ax)}{x}dx=\big(f(0)-f(\infty)\big)\ln\frac{a}{b}$$
+</div>
+<details><summary>① 变量替换证法（简洁，$f'$ 可积）</summary>
+$\frac{f(bx)-f(ax)}{x}=\int_a^b f'(tx)dt$，交换积分次序，令 $u=tx$：
+$$I=\int_a^b\frac{dt}{t}\int_0^\infty f'(u)du=\big(f(\infty)-f(0)\big)\ln\frac ba=\big(f(0)-f(\infty)\big)\ln\frac ab$$
+</details>
+<details><summary>② 含参求导证法（可推广到振荡无极限）</summary>
+$I(s)=\int_0^\infty\frac{f(bx)-f(ax)}x e^{-sx}dx$，对 $s$ 求导消去 $1/x$，积分回 $s$，令 $s\to0^+$。</details>
+<div class="example">
+<div class="q">例 1（标准）：$\displaystyle\int_0^\infty\frac{e^{-ax}-e^{-bx}}{x}dx=\ln\frac ba$</div>
+取 $f=e^{-t}$，$f(0)=1,f(\infty)=0$。
+</div>
+<div class="example">
+<div class="q">例 2（振荡版，你那道）：$\displaystyle I=\int_0^\infty\frac{\cos(\pi x)-\cos(ex)}{x}dx$</div>
+$\cos$ 无极限，用 $e^{-sx}$ 求导：$I'(s)=\frac{s}{s^2+e^2}-\frac{s}{s^2+\pi^2}$，积分回 $s\to0^+$：
+$$I=\tfrac12\ln\frac{e^2}{\pi^2}=\ln\frac e\pi=1-\ln\pi$$
+<span class="answer">答案 $1-\ln\pi$</span>
+</div>
+<div class="kill"><b>识别信号：</b>分子 $f(\alpha x)-f(\beta x)$、分母 $x$、区间 $[0,\infty)$ → 一眼 Frullani！</div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+<h2>11. ⭐ 含参积分（对参数求导）— 万能武器</h2>
+<p>积分里藏参数 $a$（$e^{-ax},\sin(ax),x^a$），定义 $I(a)$，对 $a$ 求导把难积分变简单，积回去再定常数。</p>
+<div class="example">
+<div class="q">经典：$\displaystyle I(a)=\int_0^\infty e^{-ax}\frac{\sin x}{x}dx$</div>
+$I'(a)=-\int_0^\infty e^{-ax}\sin x dx=-\frac1{1+a^2}$，$I(a)=-\arctan a+C$；$a\to\infty$ 时 $I\to0\Rightarrow C=\pi/2$。令 $a\to0^+$：
+$$I(0)=\int_0^\infty\frac{\sin x}{x}dx=\frac\pi2$$
+<span class="answer">狄利克雷积分：$\pi/2$（必背）</span>
+</div>
+<div class="example">
+<div class="q">例：$\displaystyle I(a)=\int_0^1\frac{x^a-1}{\ln x}dx$</div>
+$I'(a)=\int_0^1 x^a dx=\frac1{a+1}$，$I(0)=0$，故 $I(a)=\ln(a+1)$；$a=1$ 时 $=\ln2$。
+</div>
+<div class="example">
+<div class="q">真题型：$\displaystyle I=\int_0^{\pi/2}\cot x\ln(\sec x)\,dx$（你手写那道）</div>
+<b>Step 0 换脸：</b>$\ln(\sec x)=-\ln\cos x=\frac12\ln(1+\tan^2x)$ —— 这一步是把 $\ln$ 改写成"含 $\tan^2$"的样子，好塞参数。<br>
+<b>Step 1 塞参数：</b>$I(a)=\frac12\int_0^{\pi/2}\cot x\ln(1+a\tan^2x)dx$，$I=I(1)$，且 $I(0)=0$。<br>
+<b>Step 2 求导消 ln：</b>
+$$I'(a)=\frac12\int_0^{\pi/2}\frac{\tan x}{1+a\tan^2x}dx$$
+<b>Step 3 凑 $d(\sin^2x)$：</b>由 $\tan x\,dx=\frac{\sin x\cos x}{\cos^2x}dx$、$d(\sin^2x)=2\sin x\cos x\,dx$，得
+$$I'(a)=\frac14\int_0^1\frac{d(\sin^2x)}{1+(a-1)\sin^2x}=\frac{\ln a}{4(a-1)}$$
+<b>Step 4 积回去：</b>$I(1)=\frac14\displaystyle\int_0^1\frac{\ln a}{a-1}da$<br>
+<b>Step 5 级数 + $\zeta(2)$：</b>$\frac1{1-a}=\sum a^n$，
+$$\int_0^1\frac{\ln a}{a-1}da=\sum_{n=0}^\infty\int_0^1 a^n(-\ln a)da=\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}{6}$$
+$$I=\frac14\cdot\frac{\pi^2}{6}=\frac{\pi^2}{24}$$
+<span class="answer">答案 $\pi^2/24$</span>
+</div>
+<div class="tip">定常数两招：①参数 $\to\infty$ 积分 $\to0$；②取好算的参数值（$a=0$）。</div>
+<div class="kill"><b>Frullani 与含参求导的分工：</b>被积式已经是"$f(\alpha x)-f(\beta x)$ 除以 $x$"→ 用 Frullani 直接套；被积式还带 $\ln$、$\arctan$、$\tan$ 等"难搞函数"，但里面藏着可调指数 $a$ → 用含参求导。</div>
+</section>
+
+<!-- 11b -->
+<section id="s11b">
+<h2>11.5 ⭐ 复参数含参（欧拉公式魔法）</h2>
+<p>含参求导的升级版：把参数 <b>$a$ 取成复数</b> $z$，用 $x^{i}=e^{i\ln x}$ 把 $\sin(\ln x)$、$\cos(\ln x)$ 这类"对数里的三角"翻译成幂函数，最后取实部/虚部。</p>
+<div class="formula">
+$$x^{z}=e^{z\ln x}\ \Rightarrow\ x^{i}=e^{i\ln x}=\cos(\ln x)+i\sin(\ln x)$$
+$$\int_0^1 x^{z}dx=\frac{1}{z+1},\qquad \int_0^1 x^{z}\ln x\,dx=-\frac{1}{(z+1)^2}\quad(\operatorname{Re}z>-1)$$
+</div>
+
+<div class="example">
+<div class="q">例（你手写那道）：$\displaystyle I=\int_0^1 \ln x\sin(\ln x)\,dx$</div>
+<b>①</b> 用 $\sin(\ln x)=\operatorname{Im}(x^i)$，把题目改成复积分：
+$$I=\operatorname{Im}\left(\int_0^1 x^{i}\ln x\,dx\right)$$
+<b>②</b> 套上面的求导公式，取 $z=i$：
+$$\int_0^1 x^{i}\ln x\,dx=-\frac{1}{(1+i)^2}$$
+<b>③</b> 算复数：$(1+i)^2=2i$，所以
+$$-\frac{1}{(1+i)^2}=-\frac{1}{2i}=\frac{i}{2}$$
+<b>④</b> 取虚部：$I=\operatorname{Im}\left(\frac i2\right)=\dfrac12$。
+<span class="answer">答案 $1/2$</span>
+</div>
+
+<div class="example">
+<div class="q">配套（同一个数，取实部）：$\displaystyle \int_0^1 \ln x\cos(\ln x)\,dx$</div>
+$\cos(\ln x)=\operatorname{Re}(x^i)$，同一个复数 $i/2$ 取实部：
+$$\int_0^1 \ln x\cos(\ln x)\,dx=\operatorname{Re}\left(\frac i2\right)=0$$
+<span class="answer">答案 $0$</span>
+<div class="tip">一次算完，$\sin$ 版和 $\cos$ 版同时到手 —— 这就是复参数的效率优势。</div>
+</div>
+
+<div class="example">
+<div class="q">例（二阶求导，产出阶乘）：$\displaystyle \int_0^1 x^{a}\ln^2x\,dx$</div>
+对 $\int_0^1x^z dx=\frac1{z+1}$ 求两次导：
+$$\int_0^1 x^{z}\ln^2x\,dx=\frac{2}{(z+1)^3}$$
+特别地 $z=0$：$\int_0^1\ln^2x\,dx=2$。<span class="answer">答案 $2/(a+1)^3$</span>
+</div>
+
+<div class="memorize">
+<b>识别信号：</b>看到 $\sin(\ln x)$、$\cos(\ln x)$、$x^a\sin x$ 这类"把三角和对数/幂混在一起"的式子，先想<b>复数参数</b>；只要求出那个复数值，实部虚部一次全拿。
+</div>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+<h2>12. 双重积分 / 交换积分次序</h2>
+<p>把一个难积的被积函数写成积分（如 $1/x=\int_0^\infty e^{-xt}dt$、$\ln$ 写成 $\int$），再交换次序。</p>
+<div class="example">
+<div class="q">例：证明 $\displaystyle\int_0^\infty\frac{e^{-ax}-e^{-bx}}{x}dx=\ln\frac ba$</div>
+$\frac{e^{-ax}-e^{-bx}}x=\int_a^b e^{-xt}dt$，交换：$I=\int_a^b\!\int_0^\infty e^{-xt}dx\,dt=\int_a^b\frac{dt}{t}=\ln\frac ba$。</div>
+<div class="example">
+<div class="q">例：$\displaystyle\int_0^\infty e^{-x^2}dx$ 的平方 = $\int\!\!\int e^{-(x^2+y^2)}dxdy$，转极坐标得 $\pi/4$ 开方 $\sqrt\pi/2$。</div>
+</div>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+<h2>13. 无穷级数展开（认级数就裂项）</h2>
+<div class="formula">
+$\frac1{1-x}=\sum_{n=0}^\infty x^n,\ -\ln(1-x)=\sum_{n=1}^\infty\frac{x^n}{n},\ e^x=\sum\frac{x^n}{n!},\ \arctan x=\sum_{n=0}^\infty\frac{(-1)^n x^{2n+1}}{2n+1}$
+</div>
+<div class="example">
+<div class="q">例：$\displaystyle\int_0^1\frac{\ln x}{1-x}dx$</div>
+展开 $1/(1-x)=\sum x^n$，$\int_0^1 x^n\ln x dx=-1/(n+1)^2$：$I=-\sum_{n=1}^\infty1/n^2=-\pi^2/6$。<span class="answer">答案 $-\pi^2/6$</span>
+</div>
+<div class="example">
+<div class="q">例：Sophomore's Dream：$\displaystyle\int_0^1 x^{-x}dx=\sum_{n=1}^\infty n^{-n}$，$\int_0^1 x^x dx=\sum_{n=1}^\infty(-1)^{n+1}n^{-n}$</div>
+</div>
+</section>
+
+<!-- 14 -->
+<section id="s14">
+<h2>14. 对数积分 & 三角级数结果</h2>
+<div class="formula">
+$\int_0^{\pi/2}\ln(\sin x)dx=\int_0^{\pi/2}\ln(\cos x)dx=-\frac\pi2\ln2$
+</div>
+<details><summary>证明（反射相加）</summary>
+$I=\int_0^{\pi/2}\ln\sin x dx$，代 $x\to\pi/2-x$ 得 $I=\int\ln\cos x dx$，相加：$2I=\int_0^{\pi/2}\ln(\sin x\cos x)dx=\int_0^{\pi/2}\ln\frac{\sin2x}{2}dx=2I-\frac\pi2\ln2$，解出 $I=-\frac\pi2\ln2$。
+</details>
+<div class="formula">
+$\int_0^\pi\ln(\sin x)dx=-\pi\ln2$；$\int_0^\pi\ln(1-2a\cos x+a^2)dx=0\ (|a|<1)$
+</div>
+<div class="example">
+<div class="q">例：$\displaystyle\int_0^{\pi/2}\ln(\tan x)dx=0$（两项对称相消）</div>
+</div>
+</section>
+
+<!-- 15 -->
+<section id="s15">
+<h2>15. Wallis 乘积 & 斯特林</h2>
+<div class="formula">
+$$\frac{\pi}{2}=\prod_{n=1}^\infty\frac{2n}{2n-1}\cdot\frac{2n}{2n+1}
+=\frac21\cdot\frac23\cdot\frac43\cdot\frac45\cdot\frac65\cdot\frac67\cdots$$
+</div>
+<details><summary>由来：就是 §8 的 Wallis 积分取极限（夹逼）</summary>
+<p>在 $[0,\frac\pi2]$ 上 $0\le\sin x\le1$，故 $\sin^{n+1}x\le\sin^n x$，于是 $I_{n+1}\le I_n\le I_{n-1}$，除以 $I_{n-1}$ 得</p>
+$$\frac{I_{n+1}}{I_{n-1}}\le\frac{I_n}{I_{n-1}}\le 1,\qquad
+\frac{I_{n+1}}{I_{n-1}}=\frac{n}{n+1}\to1$$
+<p>故 $\frac{I_n}{I_{n-1}}\to1$。取 $n=2k$ 代入 §8 的公式：</p>
+$$\frac{I_{2k}}{I_{2k-1}}
+=\frac{\frac{(2k-1)!!}{(2k)!!}\cdot\frac\pi2}{\frac{(2k-2)!!}{(2k-1)!!}}
+=\frac\pi2\prod_{j=1}^{k}\frac{2j}{2j-1}\cdot\frac{2j}{2j+1}\longrightarrow1$$
+<p>取极限即得 Wallis 乘积。</p>
+</details>
+<div class="example">
+<div class="q">例：用 Wallis 估 $\displaystyle\frac{2\cdot4\cdots 2n}{1\cdot3\cdots(2n-1)}$ 的量级</div>
+$\dfrac{(2n)!!}{(2n-1)!!}\sim\sqrt{\pi n}$（$n=10$ 时真值 $\approx5.68$，$\sqrt{10\pi}\approx5.60$）。
+</div>
+<div class="formula">
+$n!\sim\sqrt{2\pi n}\left(\dfrac ne\right)^n$（斯特林 Stirling）<br>
+$\ln n!\approx n\ln n-n+\frac12\ln(2\pi n)$，或粗用 $n!\approx\sqrt{2\pi n}\,(n/e)^n$
+</div>
+<div class="tip"><b>用途：</b>Bee 里凡是出现 $\frac{(2n)!!}{(2n-1)!!}$、$\binom{2n}{n}\sim\frac{4^n}{\sqrt{\pi n}}$、大 $n$ 阶乘/连乘比较大小，直接搬这两个式子，别硬算。</div>
+</section>
+
+<!-- 16 -->
+<section id="s16">
+<h2>16. 留数与围道（把实轴积分换成"数极点"）</h2>
+<div class="tip"><b>一句话：</b>沿闭合曲线绕一圈的积分，等于 $2\pi i$ 乘以圈内各奇点的留数之和。于是实轴上的积分只要能"补成一个闭合圈"，就变成"数极点、算留数、乘 $2\pi i$"三步。<b>Bee 里你只需要记住结果，但得知道结果怎么来的。</b></div>
+
+<h3>① 留数是什么</h3>
+<p>若 $f$ 在 $z_0$ 有孤立奇点，$f$ 在 $z_0$ 附近的 Laurent 展开中 $\dfrac{1}{z-z_0}$ 项的系数 $a_{-1}$ 就叫留数：</p>
+$$\operatorname{Res}(f,z_0)=a_{-1}=\frac{1}{2\pi i}\oint_{|z-z_0|=\varepsilon}f(z)\,dz$$
+<p><b>一阶极点最快的算法</b>（Bee 里 99% 的情况）：把"惹事的那一项"约掉，再取极限</p>
+$$\operatorname{Res}(f,z_0)=\lim_{z\to z_0}(z-z_0)f(z)
+\qquad\text{或者}\qquad
+\operatorname{Res}\!\left(\frac{g}{h},z_0\right)=\frac{g(z_0)}{h'(z_0)}$$
+<p><b>$n$ 阶极点</b>（如 $\frac{1}{(1+z^2)^n}$ 在 $z=i$ 处是 $n$ 阶）：</p>
+$$\operatorname{Res}(f,z_0)=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{\,n-1}}{dz^{\,n-1}}\Big[(z-z_0)^nf(z)\Big]$$
+
+<h3>② 主定理与四步套路</h3>
+$$\oint_C f(z)\,dz=2\pi i\sum_{z_k\ \text{在}\ C\ \text{内}}\operatorname{Res}(f,z_k)$$
+<ol>
+<li><b>补圈：</b>实轴段 $[-R,R]$ 加上上半平面的大半圆，让 $R\to\infty$。</li>
+<li><b>验证圆弧消失：</b>有理函数要求"分母次数 − 分子次数 $\ge 2$"；含 $e^{imz}$（$m\gt0$）时由 Jordan 引理，只需差 $\ge 1$。两者都保证圆弧上积分 $\to0$。</li>
+<li><b>找极点：</b>只数<b>上半平面</b>的（下半平面的不算）。</li>
+<li><b>乘 $2\pi i$：</b>得到 $\int_{-\infty}^{\infty}$；若题目是 $\int_0^\infty$ 且被积函数为偶函数，再除以 2。</li>
+</ol>
+
+<h3>③ 逐行样板：$\displaystyle\int_{-\infty}^{\infty}\frac{dx}{1+x^2}$</h3>
+<p><b>第 1 步 找极点：</b>$1+z^2=0\Rightarrow z=\pm i$，上半平面只有 $z=i$，且是一阶极点。</p>
+<p><b>第 2 步 算留数：</b>把 $(z-i)$ 约掉</p>
+$$\operatorname{Res}(f,i)=\lim_{z\to i}(z-i)\cdot\frac{1}{(z-i)(z+i)}=\frac{1}{2i}$$
+<p><b>第 3 步 乘 $2\pi i$：</b></p>
+$$\int_{-\infty}^{\infty}\frac{dx}{1+x^2}=2\pi i\cdot\frac{1}{2i}=\pi$$
+<p><b>第 4 步 顺手验圆弧：</b>$\left|\frac{1}{1+z^2}\right|\approx\frac{1}{R^2}$，弧长 $\pi R$，乘积 $\approx\frac{\pi}{R}\to0$，所以把半圆补上去不改变积分值。</p>
+
+<h3>④ 必背结果表（含"怎么来的"一栏）</h3>
+<table>
+<tr><th>积分</th><th>结果</th><th>怎么来的</th></tr>
+<tr><td>$\displaystyle\int_{-\infty}^{\infty}\frac{dx}{1+x^2}$</td><td>$\pi$</td><td>极点 $\pm i$，上半 $\operatorname{Res}=\frac{1}{2i}$，$\times2\pi i$</td></tr>
+<tr><td>$\displaystyle\int_{-\infty}^{\infty}\frac{dx}{(1+x^2)^n}$</td><td>$\pi\dfrac{(2n-3)!!}{(2n-2)!!}$</td><td>$z=i$ 是 $n$ 阶极点，用 $n$ 阶留数公式（$n=1\to\pi$，$n=2\to\frac\pi2$）</td></tr>
+<tr><td>$\displaystyle\int_0^{\infty}\frac{x^{a-1}}{1+x}dx$</td><td>$\dfrac{\pi}{\sin\pi a}$</td><td>$0$ 与 $\infty$ 是支点，实轴上不能用半圆，要用"键孔围道"；等价于 §8 的 $B(a,1-a)$</td></tr>
+<tr><td>$\displaystyle\int_{-\infty}^{\infty}\frac{e^{imx}}{x^2+a^2}dx$</td><td>$\dfrac{\pi}{a}e^{-a|m|}$</td><td>极点 $z=ia$，$\operatorname{Res}=\frac{e^{-am}}{2ai}$，$\times2\pi i=\frac{\pi}{a}e^{-am}$</td></tr>
+</table>
+
+<h3>⑤ 常见坑（这几条决定对错）</h3>
+<ul>
+<li><b>只数圈内：</b>下半平面的极点一个都不能算；如果把圈补在下半平面，整体方向是顺时针，还要多一个负号。</li>
+<li><b>实轴上有极点：</b>不能直接补半圆，要取主值，该极点只贡献"半个留数"（$i\pi\,\operatorname{Res}$）。</li>
+<li><b>圆弧不消失就不要硬补：</b>分母只比分子高一次（无指数因子）时，圆弧上积分不趋于 0，得改用其他办法（如 $\frac{\sin x}{x}$ 型要绕小半圆）。</li>
+<li><b>求 $\int_0^\infty$ 前先看奇偶：</b>只有偶函数才能"$\int_{-\infty}^\infty\div2$"；奇函数直接得 0；非奇非偶只能老实算。</li>
+<li><b>用 $e^{imx}$ 而不是 $\cos mx$：</b>$\cos mx$ 在圆弧上不衰减（拆成两个指数，其中一个会爆），而 $e^{imz}$（$m\gt0$）在上半平面自动衰减——这就是为什么要"取实部"收尾。</li>
+</ul>
+</section>
+
+<!-- 17 -->
+<section id="s17">
+<h2>17. 必背常数与结果表</h2>
+<table>
+<tr><th>结果</th><th>值</th></tr>
+<tr><td>$\int_0^\infty\frac{\sin x}{x}dx$（Dirichlet）</td><td>$\pi/2$</td></tr>
+<tr><td>$\int_0^\infty e^{-x^2}dx$（高斯）</td><td>$\sqrt\pi/2$</td></tr>
+<tr><td>$\int_{-\infty}^\infty\frac{dx}{1+x^2}$</td><td>$\pi$</td></tr>
+<tr><td>$\int_0^\infty\frac{x^{a-1}}{1+x}dx$</td><td>$\pi/\sin(\pi a)$</td></tr>
+<tr><td>$\int_0^1 x^n dx$</td><td>$1/(n+1)$</td></tr>
+<tr><td>$\int_0^1 x^n\ln x dx$</td><td>$-1/(n+1)^2$</td></tr>
+<tr><td>$\zeta(2)=\sum 1/n^2$</td><td>$\pi^2/6$</td></tr>
+<tr><td>$\zeta(3)$（Apéry）</td><td>$\approx1.20206$（无简单闭式）</td></tr>
+<tr><td>$\Gamma(1/2)$</td><td>$\sqrt\pi$</td></tr>
+<tr><td>$\int_0^\infty\frac{e^{-ax}-e^{-bx}}x dx$</td><td>$\ln(b/a)$</td></tr>
+<tr><td>$\int_0^{\pi/2}\ln\sin x dx$</td><td>$-\frac\pi2\ln2$</td></tr>
+<tr><td>$\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}dx$</td><td>$\pi/4$</td></tr>
+<tr><td>$\int_0^1\frac{\ln(1+x)}{1+x^2}dx$</td><td>$\frac\pi8\ln2$</td></tr>
+<tr><td>$\int_0^{\pi/2}\sin^n x\,dx=\int_0^{\pi/2}\cos^n x\,dx$（Wallis）</td><td>$\dfrac{(n-1)!!}{n!!}\cdot\left[\dfrac\pi2\right]_{n\text{ 偶}}$</td></tr>
+<tr><td>$\int_0^\infty\frac{dx}{(1+x^2)^2}$</td><td>$\pi/4$</td></tr>
+</table>
+</section>
+
+<!-- 18 -->
+<section id="s18 quiz">
+<h2>18. 模拟题 27 道（点开展开答案 + 技巧标签）</h2>
+<p>先自己做，再点开。标签告诉你用了哪一招。</p>
+
+<details><summary>Q1 $\displaystyle\int\frac{x^2}{\sqrt{x^3+2}}dx$ <span class="badge">凑微分</span></summary>
+$u=x^3+2$：$I=\frac23\sqrt{x^3+2}+C$。</details>
+
+<details><summary>Q2 $\displaystyle\int_1^\infty\frac{\ln x}{x^2}dx$ <span class="badge">倒代换/分部</span></summary>
+$=1$。</details>
+
+<details><summary>Q3 $\displaystyle\int\operatorname{sech}x\,dx$ <span class="badge">指数代换</span></summary>
+$t=e^x$，$=\int\frac{2dt}{t^2+1}=2\arctan(e^x)+C$。</details>
+
+<details><summary>Q4 $\displaystyle\int x^3 e^{x^2}dx$ <span class="badge">换元+分部</span></summary>
+$\frac12(x^2-1)e^{x^2}+C$。</details>
+
+<details><summary>Q5 $\displaystyle\int_1^2\frac{dx}{x\sqrt{x^2-1}}$ <span class="badge">$x=\sec\theta$</span></summary>
+$\pi/3$。</details>
+
+<details><summary>Q6 $\displaystyle\int_1^\infty\frac{dx}{x(x^2+1)}$ <span class="badge">部分分式</span></summary>
+$\frac12\ln2$。</details>
+
+<details><summary>Q7 $\displaystyle\int\cosh^{-1}x\,dx$ <span class="badge">分部</span></summary>
+$x\cosh^{-1}x-\sqrt{x^2-1}+C$。</details>
+
+<details><summary>Q8 $\displaystyle\int_{-\infty}^\infty e^{-2x^2-5x-3}dx$ <span class="badge">配方+高斯</span></summary>
+$e^{1/8}\sqrt{\pi/2}$。</details>
+
+<details><summary>Q9 $\displaystyle\int\sin\sqrt x\,dx$ <span class="badge">$t=\sqrt x$+分部</span></summary>
+$2\sin\sqrt x-2\sqrt x\cos\sqrt x+C$。</details>
+
+<details><summary>Q10 $\displaystyle\int_0^\infty\frac{dx}{(x+1/x)^2}$ <span class="badge">化简+$x=\tan\theta$</span></summary>
+$x^2/(x^2+1)^2$，$\theta$ 代换得 $\pi/4$。</details>
+
+<details><summary>Q11 $\displaystyle\int_{-\pi/2}^{\pi/2}\frac{\cos x}{1+e^x}dx$ <span class="badge">反射相加</span></summary>
+$1$。</details>
+
+<details><summary>Q12 $\displaystyle\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}dx$ <span class="badge">$x\to\pi/2-x$</span></summary>
+$\pi/4$。</details>
+
+<details><summary>Q13 $\displaystyle\int_0^\infty\frac{\sin x}{x}dx$ <span class="badge">含参求导/Dirichlet</span></summary>
+$\pi/2$。</details>
+
+<details><summary>Q14 $\displaystyle\int_0^\infty\frac{e^{-ax}-e^{-bx}}x dx$ <span class="badge">Frullani</span></summary>
+$\ln(b/a)$。</details>
+
+<details><summary>Q15 $\displaystyle\int_0^\infty\frac{\cos(\pi x)-\cos(ex)}x dx$ <span class="badge">Frullani 振荡版</span></summary>
+$1-\ln\pi$。</details>
+
+<details><summary>Q16 $\displaystyle\int_0^\infty e^{-x^2}dx$ <span class="badge">高斯</span></summary>
+$\sqrt\pi/2$。</details>
+
+<details><summary>Q17 $\displaystyle\int_0^\infty\frac{x^{a-1}}{1+x}dx$ <span class="badge">Beta/反射公式</span></summary>
+$\pi/\sin(\pi a)$。</details>
+
+<details><summary>Q18 $\displaystyle\int_0^{\pi/2}\ln(\sin x)dx$ <span class="badge">反射</span></summary>
+$-\frac\pi2\ln2$。</details>
+
+<details><summary>Q19 $\displaystyle\int_0^1\frac{\ln x}{1-x}dx$ <span class="badge">级数+$\zeta(2)$</span></summary>
+$-\pi^2/6$。</details>
+
+<details><summary>Q20 $\displaystyle\int_0^1\frac{x^a-1}{\ln x}dx$ <span class="badge">含参求导</span></summary>
+$\ln(a+1)$；$a=1$ 时 $\ln2$。</details>
+
+<details><summary>Q21 $\displaystyle\int_0^{\pi/2}\cot x\ln(\sec x)\,dx$ <span class="badge">含参求导+$\zeta(2)$</span></summary>
+改写 $\ln\sec x=\frac12\ln(1+\tan^2x)$，塞参数 $a$，$I'(a)=\dfrac{\ln a}{4(a-1)}$，积回得 $\frac14\int_0^1\frac{\ln a}{a-1}da=\frac14\cdot\frac{\pi^2}{6}$。答案 $\pi^2/24$。</details>
+
+<details><summary>Q22 $\displaystyle\int_0^1\ln x\sin(\ln x)\,dx$ <span class="badge">复参数</span></summary>
+$\operatorname{Im}\!\int_0^1x^{i}\ln x\,dx=\operatorname{Im}\!\left(-\frac{1}{(1+i)^2}\right)=\operatorname{Im}\frac i2=\frac12$。</details>
+
+<details><summary>Q23 $\displaystyle\int_0^1\ln x\cos(\ln x)\,dx$ <span class="badge">复参数</span></summary>
+同上的实部：$\operatorname{Re}\frac i2=0$。</details>
+
+<details><summary>Q24 $\displaystyle\int_0^1 x^a\ln^2x\,dx$ <span class="badge">二阶含参</span></summary>
+对 $\frac1{a+1}$ 求两次导：$\dfrac{2}{(a+1)^3}$；$a=0$ 时 $=2$。</details>
+
+<details><summary>Q25 $\displaystyle\int_0^{\pi/2}\cos^6x\,dx$ <span class="badge">Wallis</span></summary>
+偶次：$\dfrac{5!!}{6!!}\cdot\dfrac\pi2=\dfrac{15}{48}\cdot\dfrac\pi2=\dfrac{5\pi}{32}$。</details>
+
+<details><summary>Q26 $\displaystyle\int_0^{\pi}\sin^4x\,dx$ <span class="badge">Wallis + 对称×2</span></summary>
+对称：$2\displaystyle\int_0^{\pi/2}\sin^4x\,dx=2\cdot\dfrac{3!!}{4!!}\cdot\dfrac\pi2=\dfrac{3\pi}{8}$。<br>
+（注意：$\cos^4x$ 在 $[0,\pi]$ 上不能乘 2，因为 $\cos$ 不关于 $\frac\pi2$ 对称。）</details>
+
+<details><summary>Q27 $\displaystyle\int_0^{\pi/2}\sin^3x\cos^2x\,dx$ <span class="badge">混合次幂 / Beta</span></summary>
+配凑：$\sin^3x\cos^2x=(\cos^2x-\cos^4x)\sin x$，代 $u=\cos x$ 得 $\frac13-\frac15=\frac{2}{15}$；<br>
+或 Beta：$\frac12B(2,\frac32)=\frac12\cdot\dfrac{1\cdot\frac{\sqrt\pi}{2}}{\frac{15\sqrt\pi}{8}}=\dfrac{2}{15}$。</details>
+</section>
+
+<!-- 19 -->
+<section id="s19">
+<h2>19. 临场 30 秒判断 Checklist</h2>
+<ol>
+<li><b>看区间</b>：$[-a,a]\to$ 奇偶/反射；$[0,\infty)\to$ 分部、Frullani、高斯、Dirichlet；$[0,1]\to$ 级数、Beta、$\int x^n\ln x$；$[0,\pi/2]\to$ 反射、$\ln\sin$、Wallis。</li>
+<li><b>看结构</b>：$f(ax)-f(bx)$ 除以 $x$ → Frullani；含参数求导能简化 → 含参求导；根号 $\sqrt{x^2\pm a^2}$ → 三角/双曲代换；三角有理 → 万能代换。</li>
+<li><b>看分母</b>：$1+e^x$ → 反射；多项式 → 部分分式；$1+x$ 幂次 → Beta。</li>
+<li><b>看指数</b>：$e^{-Ax^2+Bx+C}$ → 配方高斯；$e^{-ax}-e^{-bx}$ 除以 $x$ → $\ln(b/a)$。</li>
+<li><b>卡住 1 分钟</b>：立刻换招，Bee 题都有巧解，硬算必超时。</li>
+<li><b>验符号</b>：被积函数恒正结果必须正；定积分别写 $+C$。</li>
+</ol>
+<div class="memorize"><b>最高频四件套：</b>反射相加（$1+e^x$、$\sin/(\sin+\cos)$）· 含参求导（$\sin x/x$、$(x^a-1)/\ln x$、$\cot x\ln\sec x$）· Frullani（$f(ax)-f(bx)$ 除以 $x$）· 复参数（$\sin(\ln x)$、$\cos(\ln x)$）。</div>
+</section>
+
+<p class="toc-note">祝比赛顺利 🏁 · 先认结构，再选武器。</p>
+</div>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
