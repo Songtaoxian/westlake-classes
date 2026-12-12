@@ -10,6 +10,8 @@ Math：
     /probability-introduction-reviewed-linear-algebra-part
     /Discret Math
 
+[Integration Bee 积分技巧大全（扩充版）](Math/integration-bee-cheatsheet.html)
+
 Machine Learning:
 
 Computer:
