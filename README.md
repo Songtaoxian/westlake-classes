@@ -9,8 +9,9 @@ Math：
     /probability-introduction-reviewed
     /probability-introduction-reviewed-linear-algebra-part
     /Discret Math
+    /Graph-Algorithms-L10-14（离散数学期末部分）
+    /integration-bee-cheatsheet
 
-[Integration Bee 积分技巧大全（扩充版）](Math/integration-bee-cheatsheet.html)
 
 Machine Learning:
 
